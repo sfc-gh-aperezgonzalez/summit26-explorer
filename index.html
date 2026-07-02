@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snowflake Summit 2026 — What's New</title>
+<style>
+  :root {
+    --sf-blue: #29B5E8;
+    --sf-navy: #0A1628;
+    --sf-navy-mid: #162744;
+    --sf-navy-card: #1C3254;
+    --sf-white: #ffffff;
+    --sf-gray: #f4f6f9;
+    --sf-text: #1a2332;
+    --sf-text-light: #5a6a7e;
+    --ga-green: #16a34a;
+    --pupr-blue: #1a73e8;
+    --prpr-amber: #d97706;
+    --hot-orange: #ea580c;
+    --sidebar-w: 220px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--sf-gray);
+    color: var(--sf-text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--sf-navy);
+    color: white;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    gap: 16px;
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .header-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .header-title small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #8fa3bd;
+    margin-top: 1px;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 7px 12px;
+    color: white;
+  }
+
+  .search-box input {
+    background: none;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 13px;
+    width: 200px;
+  }
+
+  .search-box input::placeholder { color: #8fa3bd; }
+
+  .search-icon { color: #8fa3bd; font-size: 14px; }
+
+  .btn-hot {
+    background: rgba(234,88,12,0.2);
+    border: 1px solid var(--hot-orange);
+    color: #fb923c;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+
+  .btn-hot.active, .btn-hot:hover {
+    background: var(--hot-orange);
+    color: white;
+  }
+
+  .feature-count {
+    background: rgba(41,181,232,0.2);
+    border: 1px solid var(--sf-blue);
+    color: var(--sf-blue);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ── LANGUAGE PICKER ── */
+  .lang-picker {
+    display: flex;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .lang-btn {
+    background: transparent;
+    color: #8fa3bd;
+    border: none;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.5px;
+  }
+
+  .lang-btn.active {
+    background: var(--sf-blue);
+    color: white;
+  }
+
+  .lang-btn:hover:not(.active) {
+    background: rgba(255,255,255,0.08);
+    color: white;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: flex;
+    min-height: calc(100vh - 58px);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--sf-navy);
+    padding: 20px 0 40px;
+    position: sticky;
+    top: 58px;
+    height: calc(100vh - 58px);
+    overflow-y: auto;
+  }
+
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #5a7a9a;
+    text-transform: uppercase;
+    padding: 0 16px 8px;
+  }
+
+  .sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    color: #8fa3bd;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    justify-content: space-between;
+  }
+
+  .sidebar-nav a:hover,
+  .sidebar-nav a.active {
+    color: white;
+    background: rgba(255,255,255,0.05);
+    border-left-color: var(--sf-blue);
+  }
+
+  .sidebar-nav .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sidebar-hot-badge {
+    background: rgba(234,88,12,0.2);
+    color: #fb923c;
+    border-radius: 10px;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .sidebar-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 12px 16px;
+  }
+
+  .sidebar-total {
+    padding: 12px 16px;
+    font-size: 11px;
+    color: #5a7a9a;
+    line-height: 1.8;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    flex: 1;
+    padding: 24px 28px;
+    min-width: 0;
+  }
+
+  /* ── HIGHLIGHTS SECTION ── */
+  .highlights-section {
+    background: var(--sf-navy);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feature-count-badge {
+    background: rgba(234,88,12,0.25);
+    color: #fb923c;
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .highlight-tile {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .highlight-tile:hover {
+    background: rgba(41,181,232,0.15);
+    border-color: var(--sf-blue);
+    transform: translateY(-1px);
+  }
+
+  .highlight-tile-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: white;
+    line-height: 1.3;
+  }
+
+  .highlight-tile-cat {
+    font-size: 10px;
+    color: #8fa3bd;
+    flex-shrink: 0;
+  }
+
+  /* ── CATEGORY SECTIONS ── */
+  .category-section {
+    margin-bottom: 32px;
+  }
+
+  .category-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--sf-blue);
+  }
+
+  .category-icon { font-size: 22px; }
+
+  .category-title-group { flex: 1; }
+
+  .category-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--sf-text);
+  }
+
+  .category-subtitle {
+    font-size: 12px;
+    color: var(--sf-text-light);
+    margin-top: 2px;
+  }
+
+  .category-count {
+    font-size: 11px;
+    color: var(--sf-text-light);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  /* ── FEATURE CARD ── */
+  .feature-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+  }
+
+  .feature-card:hover {
+    border-color: var(--sf-blue);
+    box-shadow: 0 4px 16px rgba(41,181,232,0.15);
+    transform: translateY(-2px);
+  }
+
+  .feature-card.hot {
+    border-top: 3px solid var(--hot-orange);
+  }
+
+  .card-tags {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .tag-hot { background: rgba(234,88,12,0.1); color: var(--hot-orange); }
+  .tag-ga { background: rgba(22,163,74,0.1); color: var(--ga-green); }
+  .tag-pupr { background: rgba(26,115,232,0.1); color: var(--pupr-blue); }
+  .tag-prpr { background: rgba(217,119,6,0.1); color: var(--prpr-amber); }
+  .tag-new { background: rgba(100,116,139,0.1); color: #64748b; }
+  .tag-gasoon { background: rgba(16,185,129,0.1); color: #059669; }
+  .tag-rebrand { background: rgba(139,92,246,0.1); color: #7c3aed; }
+
+  .card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--sf-text);
+    line-height: 1.3;
+  }
+
+  .card-excerpt {
+    font-size: 12.5px;
+    color: var(--sf-text-light);
+    line-height: 1.5;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+
+  .card-category {
+    font-size: 10px;
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .card-arrow {
+    color: var(--sf-blue);
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .feature-card:hover .card-arrow { opacity: 1; }
+
+  /* ── HIDDEN (search/filter) ── */
+  .feature-card.hidden,
+  .highlight-tile.hidden { display: none; }
+
+  .category-section.all-hidden { display: none; }
+
+  /* ── MODAL ── */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+  }
+
+  .modal-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal {
+    background: white;
+    border-radius: 14px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+    transform: scale(0.95) translateY(10px);
+    transition: transform 0.2s;
+  }
+
+  .modal-backdrop.open .modal {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-header {
+    background: linear-gradient(135deg, var(--sf-navy) 0%, var(--sf-navy-card) 100%);
+    padding: 22px 24px 18px;
+    border-radius: 14px 14px 0 0;
+    position: relative;
+  }
+
+  .modal-header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .modal-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+    line-height: 1.2;
+  }
+
+  .modal-close {
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: white;
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.22); }
+
+  .modal-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .modal-category-badge {
+    background: rgba(41,181,232,0.25);
+    color: var(--sf-blue);
+    border: 1px solid rgba(41,181,232,0.4);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── AVAILABILITY BAR ── */
+  .availability-bar {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .availability-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  .cloud-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+
+  .cloud-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sf-text);
+  }
+
+  .cloud-aws { border-color: #f59e0b; color: #b45309; }
+  .cloud-azure { border-color: #1a73e8; color: #1a73e8; }
+  .cloud-gcp { border-color: #34a853; color: #166534; }
+
+  .region-note {
+    font-size: 11px;
+    color: #94a3b8;
+    font-style: italic;
+    width: 100%;
+  }
+
+  /* ── MODAL BODY ── */
+  .modal-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .modal-section-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--sf-blue);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .modal-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e8f4fd;
+  }
+
+  .modal-section p {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--sf-text);
+  }
+
+  .use-cases-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .use-cases-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--sf-text);
+  }
+
+  .use-cases-list li::before {
+    content: '▸';
+    color: var(--sf-blue);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .docs-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sf-blue);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.15s, transform 0.1s;
+  }
+
+  .docs-link:hover {
+    background: #1da0cc;
+    transform: translateY(-1px);
+  }
+
+  .no-docs {
+    font-size: 12px;
+    color: #94a3b8;
+    font-style: italic;
+  }
+
+  /* ── DEEP DIVE ── */
+  .deep-dive-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(41,181,232,0.08);
+    border: 1px solid rgba(41,181,232,0.3);
+    color: var(--sf-blue);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.15s;
+  }
+
+  .deep-dive-btn:hover {
+    background: rgba(41,181,232,0.15);
+    border-color: var(--sf-blue);
+  }
+
+  .deep-dive-content {
+    background: #f0f8fe;
+    border-left: 3px solid var(--sf-blue);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--sf-text);
+  }
+
+  .deep-dive-content code {
+    background: #dbeafe;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+
+  .deep-dive-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 12px;
+  }
+
+  .deep-dive-content th,
+  .deep-dive-content td {
+    text-align: left;
+    padding: 5px 8px;
+    border-bottom: 1px solid #bfdbfe;
+  }
+
+  .deep-dive-content th {
+    font-weight: 700;
+    color: #1e40af;
+    background: #dbeafe;
+  }
+
+  .deep-dive-content ol {
+    margin: 8px 0 0 16px;
+    font-size: 13px;
+  }
+
+  .deep-dive-content ol li { margin-bottom: 4px; }
+
+  .deep-dive-source {
+    font-size: 10px;
+    color: #64748b;
+    font-style: italic;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #bfdbfe;
+  }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--sf-text-light);
+    display: none;
+  }
+
+  .empty-state.visible { display: block; }
+  .empty-state h3 { font-size: 18px; margin-bottom: 8px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: #94a3b8;
+    font-size: 12px;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 20px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .highlights-grid { grid-template-columns: repeat(3, 1fr); }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .highlights-grid { grid-template-columns: repeat(2, 1fr); }
+    .features-grid { grid-template-columns: 1fr; }
+    .search-box input { width: 140px; }
+    .lang-btn { padding: 7px 9px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-logo">
+    <div class="header-title">
+      <span id="headerTitle">Snowflake Summit 2026 — What's New</span>
+      <small id="headerSub">June 2026 · All product announcements</small>
+    </div>
+  </div>
+  <div class="header-controls">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search features…" autocomplete="off">
+    </div>
+    <button class="btn-hot" id="hotToggle" onclick="toggleHot()">🔥 Hot Only</button>
+    <div class="feature-count" id="featureCount">55 features</div>
+    <div class="lang-picker">
+      <button id="lang-en" class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button id="lang-es" class="lang-btn" onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-label" id="sidebarLabel">CATEGORIES</div>
+    <div class="sidebar-nav" id="sidebarNav">
+      <!-- populated by JS -->
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-total" id="sidebarTotal">
+      <strong style="color:#8fa3bd">55</strong> documented features<br>
+      <span style="color:#fb923c">🔥 26</span> flagship features
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HIGHLIGHTS -->
+    <section id="highlights" class="highlights-section">
+      <div class="section-title" id="highlightsTitle">
+        🔥 Summit 2026 Highlights
+        <span class="feature-count-badge" id="flagshipBadge">26 flagship features</span>
+      </div>
+      <div class="highlights-grid" id="highlightsGrid">
+        <!-- populated by JS -->
+      </div>
+    </section>
+
+    <!-- CATEGORY SECTIONS -->
+    <div id="categorySections">
+      <!-- populated by JS -->
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <h3 id="emptyStateTitle">No features match your search</h3>
+      <p id="emptyStateSub">Try a different keyword or clear the search</p>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer><span id="footerText">© 2026 Snowflake Inc. All rights reserved.</span></footer>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-header-top">
+        <div class="modal-title" id="modalTitle"></div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-meta" id="modalMeta"></div>
+    </div>
+    <div class="availability-bar" id="availabilityBar"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────
+// TRANSLATIONS
+// ─────────────────────────────────────────────────
+const TRANSLATIONS = {
+  en: {
+    headerTitle: "Snowflake Summit 2026 — What's New",
+    headerSub: "June 2026 · All product announcements",
+    searchPlaceholder: "Search features…",
+    hotOnly: "🔥 Hot Only",
+    highlightsTitle: "🔥 Summit 2026 Highlights",
+    flagshipBadge: "flagship features",
+    categoriesLabel: "CATEGORIES",
+    totalLabel: "documented features",
+    featuresLabel: "features",
+    modalWhatItIs: "What it is",
+    modalWhyItMatters: "Why it matters",
+    modalUseCases: "Use cases",
+    modalDocs: "Documentation",
+    modalViewDocs: "→ View Documentation",
+    modalNoDocs: "Documentation not yet published (feature is in Private Preview or recently announced at Summit).",
+    availabilityLabel: "AVAILABILITY",
+    cloudDetailsNA: "Cloud details not yet published",
+    availabilityNA: "Availability details to be confirmed at enablement time.",
+    deepDiveButton: "Technical deep dive",
+    deepDiveSource: "Source: Snowflake official docs / Summit 2026 slide deck",
+    emptyStateTitle: "No features match your search",
+    emptyStateSub: "Try a different keyword or clear the search",
+    footer: "© 2026 Snowflake Inc. All rights reserved.",
+    highlightsNavLabel: "⭐ Summit Highlights",
+    catShortCoco: "CoCo",
+    catShortCowork: "CoWork",
+    catShortAi: "AI/ML",
+    catShortDataEng: "Engineering",
+    catShortApps: "Apps",
+    catShortSharing: "Sharing",
+    catShortGovernance: "Governance",
+    catShortInfra: "Infra"
+  },
+  es: {
+    headerTitle: "Snowflake Summit 2026 — Novedades",
+    headerSub: "Junio 2026 · Todos los anuncios de producto",
+    searchPlaceholder: "Buscar funcionalidades…",
+    hotOnly: "🔥 Solo Destacadas",
+    highlightsTitle: "🔥 Destacados del Summit 2026",
+    flagshipBadge: "funcionalidades insignia",
+    categoriesLabel: "CATEGORÍAS",
+    totalLabel: "funcionalidades documentadas",
+    featuresLabel: "funcionalidades",
+    modalWhatItIs: "Qué es",
+    modalWhyItMatters: "Por qué importa",
+    modalUseCases: "Casos de uso",
+    modalDocs: "Documentación",
+    modalViewDocs: "→ Ver documentación",
+    modalNoDocs: "Documentación aún no publicada (funcionalidad en Preview Privado o anunciada recientemente en Summit).",
+    availabilityLabel: "DISPONIBILIDAD",
+    cloudDetailsNA: "Detalles de nube aún no publicados",
+    availabilityNA: "Detalles de disponibilidad a confirmar en el momento de habilitación.",
+    deepDiveButton: "Análisis técnico detallado",
+    deepDiveSource: "Fuente: Docs oficiales de Snowflake / presentación Summit 2026",
+    emptyStateTitle: "Ninguna funcionalidad coincide con tu búsqueda",
+    emptyStateSub: "Prueba una palabra clave diferente o limpia la búsqueda",
+    footer: "© 2026 Snowflake Inc. Todos los derechos reservados.",
+    highlightsNavLabel: "⭐ Destacados del Summit",
+    catShortCoco: "CoCo",
+    catShortCowork: "CoWork",
+    catShortAi: "IA/ML",
+    catShortDataEng: "Ingeniería",
+    catShortApps: "Apps",
+    catShortSharing: "Compartición",
+    catShortGovernance: "Gobernanza",
+    catShortInfra: "Infra"
+  }
+};
+
+function t(key) { return TRANSLATIONS[currentLang][key] || TRANSLATIONS.en[key]; }
+
+function tf(feature, field) {
+  if (currentLang === 'es' && feature.es && feature.es[field] !== undefined) return feature.es[field];
+  return feature[field];
+}
+
+// ─────────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────────
+let currentLang = localStorage.getItem('sf-summit-lang') || 'en';
+let hotOnly = false;
+let searchQuery = '';
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('sf-summit-lang', lang);
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.id === 'lang-' + lang));
+  buildPage();
+  applyFilters();
+}
+
+// ─────────────────────────────────────────────────
+// FEATURE DATA
+// ─────────────────────────────────────────────────
+const CATEGORIES = [
+  {
+    id: 'coco', icon: '🛠', title: 'Cortex Code / CoCo',
+    subtitle: "Snowflake's agentic IDE — now with its own identity: Snowflake CoCo",
+    es: { title: 'Cortex Code / CoCo', subtitle: 'El IDE agéntico de Snowflake — ahora con identidad propia: Snowflake CoCo' }
+  },
+  {
+    id: 'cowork', icon: '🤖', title: 'Snowflake CoWork',
+    subtitle: 'Snowflake Intelligence evolves into CoWork — the agentic work platform for data',
+    es: { title: 'Snowflake CoWork', subtitle: 'Snowflake Intelligence evoluciona hacia CoWork — la plataforma agéntica de trabajo con datos' }
+  },
+  {
+    id: 'ai', icon: '🧠', title: 'AI & Machine Learning',
+    subtitle: 'New Cortex AI capabilities, custom functions and ML platform enhancements',
+    es: { title: 'IA y Machine Learning', subtitle: 'Nuevas capacidades de Cortex AI, funciones personalizadas y mejoras de la plataforma ML' }
+  },
+  {
+    id: 'data-eng', icon: '⚙️', title: 'Data Engineering & Pipelines',
+    subtitle: 'New tools to build, manage and orchestrate data pipelines at scale',
+    es: { title: 'Ingeniería de Datos y Pipelines', subtitle: 'Nuevas herramientas para construir, gestionar y orquestar pipelines de datos a escala' }
+  },
+  {
+    id: 'apps', icon: '🚀', title: 'Apps & Runtime',
+    subtitle: 'New capabilities to build and deploy applications on Snowflake',
+    es: { title: 'Apps y Runtime', subtitle: 'Nuevas capacidades para construir y desplegar aplicaciones en Snowflake' }
+  },
+  {
+    id: 'sharing', icon: '🔗', title: 'Sharing & Collaboration',
+    subtitle: "The industry's broadest data sharing and collaboration platform",
+    es: { title: 'Compartición y Colaboración', subtitle: 'La plataforma de compartición y colaboración de datos más amplia del sector' }
+  },
+  {
+    id: 'governance', icon: '🛡', title: 'Governance & Security',
+    subtitle: 'Horizon AI, Agent Identity and next-gen data governance capabilities',
+    es: { title: 'Gobernanza y Seguridad', subtitle: 'Horizon AI, identidad de agentes y capacidades de gobernanza de datos de próxima generación' }
+  },
+  {
+    id: 'infra', icon: '🏗', title: 'Infrastructure & Performance',
+    subtitle: 'Native PostgreSQL, observability, guaranteed RPO and scale optimizations',
+    es: { title: 'Infraestructura y Rendimiento', subtitle: 'PostgreSQL nativo, observabilidad, RPO garantizado y optimizaciones de escala' }
+  }
+];
+
+const FEATURES = [
+  // ─── CORTEX CODE / COCO ───
+  {
+    id: 'coco-rebrand', name: 'Cortex Code → Snowflake CoCo', category: 'coco',
+    isHot: false, status: 'GA', tags: ['rebrand'],
+    clouds: [], regionNote: 'Available everywhere Snowflake is available',
+    whatItIs: 'Cortex Code is officially renamed Snowflake CoCo (Cortex Code). Snowflake\'s agentic IDE covers 8 development areas: Data Discovery, ML & Data Science, Admin Tasks, Advanced Analytics, Data Engineering, BI & Apps, AI & Agents, and Code Migration & Refactoring. Available in Snowsight, CoCo Desktop, VS Code, CLI and terminal.',
+    whyItMatters: 'The new name unifies all Snowflake agentic development capabilities under a single identity. Teams gain a single consistent tool that covers the full data development lifecycle — from discovery to production deployment — governed by Snowflake\'s native RBAC across all surfaces.',
+    useCases: [
+      'Unified development environment for SQL, Snowpark, dbt, agents, and Streamlit in one tool',
+      'Enterprise-grade RBAC governs who can use which AI capabilities across all surfaces',
+      'Single assistant for the full lifecycle: from data discovery to production code migration'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code',
+    deepDive: null,
+    es: {
+      name: 'Cortex Code → Snowflake CoCo',
+      whatItIs: 'Cortex Code es renombrado oficialmente como Snowflake CoCo (Cortex Code). El IDE agéntico de Snowflake cubre 8 áreas de desarrollo: Descubrimiento de Datos, ML y Ciencia de Datos, Tareas Administrativas, Analítica Avanzada, Ingeniería de Datos, BI y Apps, IA y Agentes, y Migración y Refactorización de Código. Disponible en Snowsight, CoCo Desktop, VS Code, CLI y terminal.',
+      whyItMatters: 'El nuevo nombre unifica todas las capacidades de desarrollo agéntico de Snowflake bajo una sola identidad. Los equipos cuentan con una herramienta única y consistente que cubre el ciclo de vida completo del desarrollo de datos — desde el descubrimiento hasta el despliegue en producción — gobernada por el RBAC nativo de Snowflake en todas las superficies.',
+      useCases: [
+        'Entorno de desarrollo unificado para SQL, Snowpark, dbt, agentes y Streamlit en una sola herramienta',
+        'RBAC de nivel empresarial que controla quién puede usar qué capacidades de IA en todas las superficies',
+        'Un único asistente para el ciclo de vida completo: desde el descubrimiento de datos hasta la migración de código a producción'
+      ]
+    }
+  },
+  {
+    id: 'coco-desktop', name: 'CoCo Desktop GA', category: 'coco',
+    isHot: true, status: 'GA', tags: ['hot','ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available across all commercial Snowflake regions. Not available in Government regions.',
+    whatItIs: 'The Snowflake CoCo desktop application reaches general availability. It allows engineers and analysts to work with Snowflake from their local environment with the full power of the agentic assistant: code generation, pipelines, debugging, Streamlit apps and Snowflake object management — without opening a browser.',
+    whyItMatters: 'Before CoCo Desktop GA, Snowflake\'s AI assistant was only accessible through the browser, making it a preview-only feature unsupported for production use. GA means production SLA, contractual support, and the ability to integrate it into engineering workflows and enterprise software stacks without any beta caveats.',
+    useCases: [
+      'Local development with full CoCo capabilities: write SQL, Snowpark, dbt, and agents from the desktop',
+      'Strict compliance environments that require all compute to stay local before being sent to Snowflake',
+      'Teams that prefer IDE-like workflows with integrated Snowflake context and code execution'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code',
+    deepDive: `<strong>Connection config:</strong> Uses <code>connections.toml</code> for Snowflake connection profiles (account, user, authenticator). MCP server discovery order: (1) Project-level <code>.cortex/</code>, (2) User-level <code>~/.snowflake/cortex/</code>, (3) System-level, (4) Workspace settings, (5) Auto-discovered from Snowflake account.<br><br><strong>Cross-region inference:</strong> Required for accessing some Cortex models — enabled via <code>ALTER ACCOUNT SET CORTEX_ENABLED_CROSS_REGION = 'ANY_REGION'</code>. Without this, certain models may not resolve in your region.<br><br><strong>Skill execution:</strong> Skills run as sub-agents within the main session — each skill invocation gets a fresh agent context with access to the same Snowflake connection and all registered tools. Skills are stored as Cortex Extension objects in Snowflake and referenced via <code>snow://skill_catalog/DB.SCHEMA.NAME</code>.`,
+    es: {
+      name: 'CoCo Desktop — Disponibilidad General',
+      whatItIs: 'La aplicación de escritorio Snowflake CoCo alcanza la disponibilidad general. Permite a ingenieros y analistas trabajar con Snowflake desde su entorno local con toda la potencia del asistente agéntico: generación de código, pipelines, depuración, apps de Streamlit y gestión de objetos Snowflake — sin necesidad de abrir un navegador.',
+      whyItMatters: 'Antes de la DG de CoCo Desktop, el asistente de IA de Snowflake solo era accesible desde el navegador, lo que lo convertía en una funcionalidad de preview no apta para uso en producción. La DG supone SLA de producción, soporte contractual y la posibilidad de integrarlo en flujos de trabajo de ingeniería y stacks de software empresarial sin restricciones de beta.',
+      useCases: [
+        'Desarrollo local con las capacidades completas de CoCo: escribe SQL, Snowpark, dbt y agentes desde el escritorio',
+        'Entornos de cumplimiento estricto que requieren que todo el cómputo permanezca local antes de enviarse a Snowflake',
+        'Equipos que prefieren flujos de trabajo tipo IDE con contexto Snowflake integrado y ejecución de código'
+      ]
+    }
+  },
+  {
+    id: 'coco-sandbox', name: 'Secured Local Sandbox', category: 'coco',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available for commercial accounts. Not available in Government regions or on Windows.',
+    whatItIs: 'CoCo can execute code in a secure, isolated local sandbox before sending it to Snowflake. The execution environment is fully contained: no external network access, no risk of data leakage. Ideal for teams with strict security policies that need to iterate code locally.',
+    whyItMatters: 'Organizations with zero-trust or strict compliance policies previously had to choose between the convenience of AI code generation and their security requirements. The Secured Local Sandbox means all code execution is isolated before reaching production, eliminating that tradeoff.',
+    useCases: [
+      'Financial services and healthcare organizations with strict data isolation requirements',
+      'Development teams iterating on sensitive business logic before running it against production data',
+      'Enterprise zero-trust environments where external network access from development tools is prohibited'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code',
+    deepDive: null,
+    es: {
+      name: 'Sandbox Local Seguro',
+      whatItIs: 'CoCo puede ejecutar código en un sandbox local seguro y aislado antes de enviarlo a Snowflake. El entorno de ejecución está completamente contenido: sin acceso a red externa, sin riesgo de fuga de datos. Ideal para equipos con políticas de seguridad estrictas que necesitan iterar código localmente.',
+      whyItMatters: 'Las organizaciones con políticas de zero-trust o cumplimiento estricto tenían que elegir entre la comodidad de la generación de código con IA y sus requisitos de seguridad. El Sandbox Local Seguro permite que toda la ejecución de código quede aislada antes de llegar a producción, eliminando ese dilema.',
+      useCases: [
+        'Organizaciones de servicios financieros y sanidad con requisitos estrictos de aislamiento de datos',
+        'Equipos de desarrollo que iteran sobre lógica de negocio sensible antes de ejecutarla contra datos de producción',
+        'Entornos empresariales de zero-trust donde el acceso a red externa desde herramientas de desarrollo está prohibido'
+      ]
+    }
+  },
+  {
+    id: 'coco-async-api', name: 'Async API', category: 'coco',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available for commercial accounts.',
+    whatItIs: 'CoCo exposes an asynchronous API that allows launching long-running tasks (code generation, pipeline execution, data analysis) and retrieving results when ready. It decouples task submission from result retrieval, enabling non-blocking workflows and integration with external systems.',
+    whyItMatters: 'Without an async API, integrating CoCo into CI/CD pipelines or internal tools required waiting for synchronous responses, blocking the calling process. The Async API enables CoCo to be embedded into automated workflows, DevOps pipelines, and internal platforms as a non-blocking service.',
+    useCases: [
+      'Integrating CoCo into CI/CD pipelines for automated code review and optimization',
+      'Triggering CoCo-powered data analysis from external orchestration tools (e.g., Airflow, Prefect)',
+      'Building internal data portals where CoCo capabilities run in the background without blocking users'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code',
+    deepDive: null,
+    es: {
+      name: 'API Asíncrona',
+      whatItIs: 'CoCo expone una API asíncrona que permite lanzar tareas de larga duración (generación de código, ejecución de pipelines, análisis de datos) y recuperar los resultados cuando estén listos. Desacopla el envío de tareas de la recuperación de resultados, habilitando flujos de trabajo no bloqueantes e integración con sistemas externos.',
+      whyItMatters: 'Sin una API asíncrona, integrar CoCo en pipelines de CI/CD o herramientas internas requería esperar respuestas síncronas, bloqueando el proceso llamante. La API Asíncrona permite incrustar CoCo en flujos de trabajo automatizados, pipelines DevOps y plataformas internas como un servicio no bloqueante.',
+      useCases: [
+        'Integrar CoCo en pipelines de CI/CD para revisión y optimización automática de código',
+        'Disparar análisis de datos con CoCo desde herramientas externas de orquestación (p. ej., Airflow, Prefect)',
+        'Construir portales de datos internos donde las capacidades de CoCo se ejecuten en segundo plano sin bloquear a los usuarios'
+      ]
+    }
+  },
+  {
+    id: 'coco-slackbot', name: 'Snowflake CoCo Slackbot', category: 'coco',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available for commercial accounts. Requires Slack workspace integration.',
+    whatItIs: 'Native CoCo integration in Slack: users can ask data questions, run queries and get insights directly from Slack channels without switching tools. The bot acts as a Snowflake agent with controlled access to the tenant\'s data.',
+    whyItMatters: 'Business analysts and executives already spend most of their time in Slack. Previously, getting a data answer required switching to Snowsight or waiting for the data team. The Slackbot brings data insights to where decisions happen — reducing response time from days to seconds.',
+    useCases: [
+      'Business users asking data questions in real time within their existing Slack channels',
+      'Executives checking key metrics without context-switching to BI tools',
+      'Data teams reducing ad-hoc request volume by empowering business users with self-service analytics in Slack'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code',
+    deepDive: null,
+    es: {
+      name: 'Snowflake CoCo Slackbot',
+      whatItIs: 'Integración nativa de CoCo en Slack: los usuarios pueden hacer preguntas sobre datos, ejecutar consultas y obtener insights directamente desde canales de Slack sin cambiar de herramienta. El bot actúa como un agente de Snowflake con acceso controlado a los datos del tenant.',
+      whyItMatters: 'Los analistas de negocio y ejecutivos ya pasan la mayor parte de su tiempo en Slack. Antes, obtener una respuesta sobre datos requería cambiar a Snowsight o esperar al equipo de datos. El Slackbot lleva los insights de datos al lugar donde se toman las decisiones — reduciendo el tiempo de respuesta de días a segundos.',
+      useCases: [
+        'Usuarios de negocio haciendo preguntas sobre datos en tiempo real dentro de sus canales de Slack habituales',
+        'Ejecutivos consultando métricas clave sin cambiar de contexto a herramientas de BI',
+        'Equipos de datos reduciendo el volumen de solicitudes ad-hoc empoderando a los usuarios de negocio con analítica de autoservicio en Slack'
+      ]
+    }
+  },
+  {
+    id: 'coco-scheduled-tasks', name: 'Scheduled Tasks in CoCo', category: 'coco',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available for commercial accounts.',
+    whatItIs: 'CoCo allows scheduling recurring tasks directly from the IDE: run scripts, pipelines or analyses on user-defined cron schedules. Basic task orchestration no longer requires setting up an external system like Airflow for simple use cases.',
+    whyItMatters: 'Small and mid-size teams that needed simple pipeline scheduling previously had to provision and manage external orchestrators like Airflow or cron jobs on dedicated VMs. CoCo Scheduled Tasks eliminates that infrastructure overhead for straightforward recurring workloads.',
+    useCases: [
+      'Small data teams scheduling nightly pipeline runs or weekly reports without an external orchestrator',
+      'Analysts automating recurring data refreshes for their dashboards or exports',
+      'Individual contributors managing their own lightweight data workflows independently'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code',
+    deepDive: null,
+    es: {
+      name: 'Tareas Programadas en CoCo',
+      whatItIs: 'CoCo permite programar tareas recurrentes directamente desde el IDE: ejecutar scripts, pipelines o análisis según horarios cron definidos por el usuario. La orquestación básica de tareas ya no requiere configurar un sistema externo como Airflow para casos de uso sencillos.',
+      whyItMatters: 'Los equipos pequeños y medianos que necesitaban una programación sencilla de pipelines tenían que aprovisionar y gestionar orquestadores externos como Airflow o cron jobs en VMs dedicadas. Las Tareas Programadas de CoCo eliminan esa sobrecarga de infraestructura para cargas de trabajo recurrentes simples.',
+      useCases: [
+        'Equipos de datos pequeños que programan ejecuciones nocturnas de pipelines o informes semanales sin un orquestador externo',
+        'Analistas que automatizan actualizaciones recurrentes de datos para sus dashboards o exportaciones',
+        'Colaboradores individuales que gestionan sus propios flujos de trabajo de datos ligeros de forma independiente'
+      ]
+    }
+  },
+  {
+    id: 'coco-shareable-skills', name: 'Shareable Skills & Plugins', category: 'coco',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available for commercial accounts.',
+    whatItIs: 'Users can publish and share their CoCo skills and plugins with other team or organization members. An SE who builds a skill for generating dbt models or a plugin for analyzing Snowflake logs can distribute it to the team in seconds.',
+    whyItMatters: 'Previously, custom AI workflows built by skilled team members were siloed on individual machines. Shareable Skills turn one person\'s investment into organizational value — best practices and domain-specific tools propagate across all users with no additional effort.',
+    useCases: [
+      'Centers of Excellence publishing approved development patterns as CoCo skills for all engineering teams',
+      'Data platform teams distributing custom plugins for proprietary internal tools and standards',
+      'Cross-functional teams sharing domain-specific agents (e.g., finance-specific query templates)'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code',
+    deepDive: null,
+    es: {
+      name: 'Skills y Plugins Compartibles',
+      whatItIs: 'Los usuarios pueden publicar y compartir sus skills y plugins de CoCo con otros miembros del equipo u organización. Un ingeniero que construye un skill para generar modelos dbt o un plugin para analizar logs de Snowflake puede distribuirlo al equipo en segundos.',
+      whyItMatters: 'Antes, los flujos de trabajo de IA personalizados construidos por miembros expertos del equipo estaban aislados en máquinas individuales. Los Skills Compartibles convierten la inversión de una persona en valor organizacional — las mejores prácticas y herramientas específicas del dominio se propagan a todos los usuarios sin esfuerzo adicional.',
+      useCases: [
+        'Centros de Excelencia que publican patrones de desarrollo aprobados como skills de CoCo para todos los equipos de ingeniería',
+        'Equipos de plataforma de datos que distribuyen plugins personalizados para herramientas internas propietarias y estándares',
+        'Equipos multifuncionales que comparten agentes específicos del dominio (p. ej., plantillas de consultas para finanzas)'
+      ]
+    }
+  },
+  {
+    id: 'code-bundles', name: 'Code Bundles', category: 'coco',
+    isHot: true, status: 'PrPr', tags: ['hot','prpr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Private Preview. Targeting Public Preview by July 31, 2026.',
+    whatItIs: 'Reusable packages of code, configuration and skills that can be distributed as atomic units. A Code Bundle can include SQL templates, Snowpark pipelines, CoCo skills and environment configuration. Facilitates standardization of development patterns across the enterprise.',
+    whyItMatters: 'Before Code Bundles, data Centers of Excellence had no native way to package and distribute approved development patterns. Teams had to rely on wikis, Git repos, or copy-paste. Code Bundles make governance-by-design a first-class feature of the development flow.',
+    useCases: [
+      'Enterprise data COEs packaging compliant SQL templates, pipelines, and CoCo skills for all development teams',
+      'Platform engineering teams distributing infrastructure-as-code bundles with embedded best practices',
+      'ISVs and system integrators packaging industry-specific data solutions for their customers'
+    ],
+    docsUrl: null,
+    deepDive: `<strong>Underlying mechanism:</strong> Code Bundles are built on the Cortex Extension object model — a native first-class Snowflake object type with its own RBAC and lifecycle management.<br><br><strong>URI scheme:</strong> Bundles are referenced by <code>snow://skill_catalog/DB.SCHEMA.NAME</code> — making them addressable from any Snowflake surface (CoCo Desktop, CLI, Snowsight).<br><br><strong>Two sharing modes:</strong><table><tr><th>Mode</th><th>Grant statement</th></tr><tr><td>Role-based (restricted)</td><td><code>GRANT READ ON CORTEX_EXTENSION &lt;name&gt; TO ROLE &lt;role&gt;</code></td></tr><tr><td>Account-wide (public)</td><td><code>GRANT READ ON CORTEX_EXTENSION &lt;name&gt; TO ROLE PUBLIC</code></td></tr></table><strong>Telemetry:</strong> All bundle invocations are tracked in Horizon Catalog — giving platform teams visibility into which bundles are being used, by whom, and how often.<br><br><em>Note: "Code Bundles" is the Summit marketing name. The underlying feature is Skills &amp; Plugins sharing via Cortex Extension objects.</em>`,
+    es: {
+      name: 'Code Bundles',
+      whatItIs: 'Paquetes reutilizables de código, configuración y skills que pueden distribuirse como unidades atómicas. Un Code Bundle puede incluir plantillas SQL, pipelines Snowpark, skills de CoCo y configuración del entorno. Facilita la estandarización de patrones de desarrollo en toda la empresa.',
+      whyItMatters: 'Antes de los Code Bundles, los Centros de Excelencia de datos no tenían forma nativa de empaquetar y distribuir patrones de desarrollo aprobados. Los equipos tenían que recurrir a wikis, repositorios Git o copiar y pegar. Los Code Bundles hacen de la gobernanza-por-diseño una característica de primera clase del flujo de desarrollo.',
+      useCases: [
+        'CoE de datos empresariales que empaquetan plantillas SQL, pipelines y skills de CoCo conformes para todos los equipos de desarrollo',
+        'Equipos de ingeniería de plataforma que distribuyen bundles de infraestructura como código con mejores prácticas integradas',
+        'ISVs e integradores de sistemas que empaquetan soluciones de datos específicas del sector para sus clientes'
+      ]
+    }
+  },
+  {
+    id: 'coco-for-apps', name: 'CoCo for Snowflake Apps', category: 'coco',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available for commercial accounts.',
+    whatItIs: 'CoCo now has specific capabilities for developing Snowflake Apps (App Runtime, Node.js/Python): app scaffolding, UI component generation, API route debugging and guided deployment. The native Snowflake app development lifecycle is significantly accelerated.',
+    whyItMatters: 'Building Snowflake Apps previously required knowing the full App Runtime framework before writing a single line of code. CoCo for Snowflake Apps eliminates that initial learning curve, letting developers focus on business logic while CoCo handles the boilerplate.',
+    useCases: [
+      'Business developers building internal tools and dashboards on Snowflake App Runtime without deep framework expertise',
+      'Rapid prototyping of data applications with AI-assisted scaffolding and component generation',
+      'Teams migrating existing web apps to Snowflake\'s secure, governed runtime environment'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/developer-guide/snowflake-app-runtime/about-snowflake-app-runtime',
+    deepDive: null,
+    es: {
+      name: 'CoCo para Snowflake Apps',
+      whatItIs: 'CoCo cuenta ahora con capacidades específicas para desarrollar Snowflake Apps (App Runtime, Node.js/Python): scaffolding de apps, generación de componentes de UI, depuración de rutas de API y despliegue guiado. El ciclo de vida de desarrollo de apps nativas de Snowflake se acelera significativamente.',
+      whyItMatters: 'Construir Snowflake Apps requería antes conocer todo el framework de App Runtime antes de escribir una sola línea de código. CoCo para Snowflake Apps elimina esa curva de aprendizaje inicial, permitiendo a los desarrolladores centrarse en la lógica de negocio mientras CoCo se ocupa del código repetitivo.',
+      useCases: [
+        'Desarrolladores de negocio que construyen herramientas internas y dashboards en Snowflake App Runtime sin experiencia profunda en el framework',
+        'Prototipado rápido de aplicaciones de datos con scaffolding asistido por IA y generación de componentes',
+        'Equipos que migran aplicaciones web existentes al entorno runtime seguro y gobernado de Snowflake'
+      ]
+    }
+  },
+  {
+    id: 'coco-plugins', name: 'CoCo Plugins', category: 'coco',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available for commercial accounts.',
+    whatItIs: 'An extensible plugin system for CoCo that enables integrating external tools, adding vertical capabilities (dbt, Terraform, GitHub Actions) and customizing assistant behavior. The plugin ecosystem can be enriched with community contributions or internal builds.',
+    whyItMatters: 'Without plugins, CoCo only knew about Snowflake-native objects. The plugin system extends CoCo\'s awareness to the customer\'s full data stack — so the AI assistant can help with the tools customers already use, not just Snowflake in isolation.',
+    useCases: [
+      'dbt users getting AI-assisted model generation, test creation, and documentation within their existing workflow',
+      'Platform teams building internal plugins for proprietary systems (e.g., custom ETL frameworks, internal APIs)',
+      'Organizations integrating GitHub Actions, Terraform, or other DevOps tools into the CoCo development experience'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code',
+    deepDive: null,
+    es: {
+      name: 'Plugins de CoCo',
+      whatItIs: 'Un sistema de plugins extensible para CoCo que permite integrar herramientas externas, añadir capacidades verticales (dbt, Terraform, GitHub Actions) y personalizar el comportamiento del asistente. El ecosistema de plugins puede enriquecerse con contribuciones de la comunidad o builds internos.',
+      whyItMatters: 'Sin plugins, CoCo solo conocía los objetos nativos de Snowflake. El sistema de plugins amplía el conocimiento de CoCo a todo el stack de datos del cliente — para que el asistente de IA pueda ayudar con las herramientas que los clientes ya usan, no solo con Snowflake de forma aislada.',
+      useCases: [
+        'Usuarios de dbt que obtienen generación asistida por IA de modelos, tests y documentación dentro de su flujo de trabajo existente',
+        'Equipos de plataforma que construyen plugins internos para sistemas propietarios (p. ej., frameworks ETL personalizados, APIs internas)',
+        'Organizaciones que integran GitHub Actions, Terraform u otras herramientas DevOps en la experiencia de desarrollo de CoCo'
+      ]
+    }
+  },
+  {
+    id: 'coco-interactive-compiler', name: 'Interactive Compiler', category: 'coco',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available for commercial accounts.',
+    whatItIs: 'CoCo\'s interactive compiler validates SQL and Snowpark code in real time as you type, showing syntax errors, performance warnings and optimization suggestions before execution. Reduces the error-fix cycle and educates the developer on best practices.',
+    whyItMatters: 'Previously, developers discovered SQL errors only at execution time — often after long waits or costly warehouse runs. Real-time validation catches issues at authoring time, dramatically reducing the time wasted on debug cycles and educating developers as they write.',
+    useCases: [
+      'Developers new to Snowflake learning best practices through real-time feedback as they code',
+      'Data engineers catching performance anti-patterns (e.g., missing filters, cross-joins) before running expensive queries',
+      'Teams enforcing coding standards automatically without requiring manual code reviews for common issues'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code',
+    deepDive: null,
+    es: {
+      name: 'Compilador Interactivo',
+      whatItIs: 'El compilador interactivo de CoCo valida código SQL y Snowpark en tiempo real mientras escribes, mostrando errores de sintaxis, advertencias de rendimiento y sugerencias de optimización antes de la ejecución. Reduce el ciclo de corrección de errores y educa al desarrollador en las mejores prácticas.',
+      whyItMatters: 'Antes, los desarrolladores descubrían los errores de SQL solo en el momento de la ejecución — a menudo tras largas esperas o costosas ejecuciones en el warehouse. La validación en tiempo real detecta problemas en el momento de escribir, reduciendo drásticamente el tiempo perdido en ciclos de depuración.',
+      useCases: [
+        'Desarrolladores nuevos en Snowflake que aprenden las mejores prácticas a través del feedback en tiempo real mientras codifican',
+        'Ingenieros de datos que detectan antipatrones de rendimiento (p. ej., filtros faltantes, cross-joins) antes de ejecutar consultas costosas',
+        'Equipos que aplican estándares de codificación automáticamente sin necesitar revisiones de código manuales para problemas comunes'
+      ]
+    }
+  },
+
+  // ─── SNOWFLAKE COWORK ───
+  {
+    id: 'cowork-rebrand', name: 'Snowflake Intelligence → CoWork', category: 'cowork',
+    isHot: false, status: 'GA', tags: ['rebrand','ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available across all commercial Snowflake regions.',
+    whatItIs: 'Snowflake Intelligence becomes Snowflake CoWork: the collaborative agentic platform for working with data in natural language. The rebrand reflects the vision of an intelligent workspace where humans and agents collaborate on data tasks.',
+    whyItMatters: 'The rename reflects a broader product vision: not just intelligence on top of data, but a full collaborative workspace where business users, analysts, and AI agents work side by side. CoWork is the productization of that vision.',
+    useCases: [
+      'Business users exploring data and getting answers through natural language without writing SQL',
+      'Teams collaborating on data analysis artifacts with shared, governed dashboards',
+      'Organizations deploying AI-powered analytics to non-technical business users at scale'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork',
+    deepDive: null,
+    es: {
+      name: 'Snowflake Intelligence → CoWork',
+      whatItIs: 'Snowflake Intelligence se convierte en Snowflake CoWork: la plataforma agéntica colaborativa para trabajar con datos en lenguaje natural. El rebranding refleja la visión de un espacio de trabajo inteligente donde humanos y agentes colaboran en tareas de datos.',
+      whyItMatters: 'El cambio de nombre refleja una visión de producto más amplia: no solo inteligencia sobre los datos, sino un espacio de trabajo colaborativo completo donde usuarios de negocio, analistas y agentes de IA trabajan codo con codo. CoWork es la materialización de esa visión.',
+      useCases: [
+        'Usuarios de negocio que exploran datos y obtienen respuestas en lenguaje natural sin escribir SQL',
+        'Equipos que colaboran en artefactos de análisis de datos con dashboards compartidos y gobernados',
+        'Organizaciones que despliegan analítica potenciada por IA para usuarios de negocio no técnicos a escala'
+      ]
+    }
+  },
+  {
+    id: 'cloud-agents-snowsight', name: 'Cloud Agents in Snowsight', category: 'cowork',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available for commercial accounts. Not available in Government regions.',
+    whatItIs: 'Cortex Agents are now accessible directly from the Snowsight interface, without any code or API calls. Users can create, configure and run agents to automate analysis, data exploration and reporting from the browser.',
+    whyItMatters: 'Previously, using Cortex Agents required writing Python code or calling REST APIs — limiting access to engineers. Cloud Agents in Snowsight democratizes agent usage: any analyst can now create and run agents through a UI, dramatically expanding the audience for AI-powered automation.',
+    useCases: [
+      'Business analysts creating and running agents to automate recurring analysis tasks without code',
+      'Data teams deploying specialized agents for different business functions (finance, sales, HR) through the UI',
+      'Organizations scaling agent usage beyond the engineering team to all Snowsight users'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents',
+    deepDive: null,
+    es: {
+      name: 'Agentes en la Nube en Snowsight',
+      whatItIs: 'Los Cortex Agents ahora son accesibles directamente desde la interfaz de Snowsight, sin necesidad de código ni llamadas a API. Los usuarios pueden crear, configurar y ejecutar agentes para automatizar análisis, exploración de datos e informes desde el navegador.',
+      whyItMatters: 'Antes, usar Cortex Agents requería escribir código Python o llamar a APIs REST — limitando el acceso a los ingenieros. Los Agentes en la Nube en Snowsight democratizan el uso de agentes: cualquier analista puede ahora crear y ejecutar agentes a través de una interfaz de usuario, ampliando drásticamente el público de la automatización con IA.',
+      useCases: [
+        'Analistas de negocio que crean y ejecutan agentes para automatizar tareas de análisis recurrentes sin código',
+        'Equipos de datos que despliegan agentes especializados para diferentes funciones de negocio (finanzas, ventas, RR.HH.) a través de la interfaz de usuario',
+        'Organizaciones que escalan el uso de agentes más allá del equipo de ingeniería a todos los usuarios de Snowsight'
+      ]
+    }
+  },
+  {
+    id: 'cowork-skills-mcp-ga', name: 'CoWork Skills, MCP & Mobile GA', category: 'cowork',
+    isHot: false, status: 'GA', tags: ['ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available across all commercial Snowflake regions.',
+    whatItIs: 'The complete CoWork ecosystem reaches general availability: agent skills (specialized capabilities), MCP (Model Context Protocol) connectors for external tool integration, and the CoWork mobile app for iOS/Android. All functionality is under production SLA.',
+    whyItMatters: 'Having skills, MCP connectors, and the mobile app simultaneously reach GA means organizations can commit to CoWork as a production platform. All three components are now contractually supported and part of the enterprise software stack.',
+    useCases: [
+      'Deploying specialized CoWork skills for specific business domains in a production environment',
+      'Connecting CoWork to Salesforce, Jira, or other external SaaS tools via MCP with enterprise support',
+      'Enabling field teams and executives to access Snowflake data insights on mobile devices'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork',
+    deepDive: null,
+    es: {
+      name: 'CoWork Skills, MCP y App Móvil — DG',
+      whatItIs: 'El ecosistema completo de CoWork alcanza la disponibilidad general: skills de agentes (capacidades especializadas), conectores MCP (Model Context Protocol) para integración con herramientas externas, y la app móvil de CoWork para iOS/Android. Toda la funcionalidad está bajo SLA de producción.',
+      whyItMatters: 'Que skills, conectores MCP y la app móvil alcancen la DG simultáneamente significa que las organizaciones pueden comprometerse con CoWork como plataforma de producción. Los tres componentes tienen ahora soporte contractual y forman parte del stack de software empresarial.',
+      useCases: [
+        'Despliegue de skills de CoWork especializadas para dominios de negocio específicos en un entorno de producción',
+        'Conexión de CoWork con Salesforce, Jira u otras herramientas SaaS externas a través de MCP con soporte empresarial',
+        'Habilitación de equipos de campo y ejecutivos para acceder a insights de datos de Snowflake en dispositivos móviles'
+      ]
+    }
+  },
+  {
+    id: 'personal-work-agent', name: 'Personal Work Agent', category: 'cowork',
+    isHot: true, status: 'PrPr', tags: ['hot','prpr','new'],
+    clouds: ['AWS','Azure'], regionNote: 'Private Preview on AWS and Azure commercial regions. GCP availability TBD.',
+    whatItIs: 'Every user has their own personal work agent in CoWork: a persistent assistant that learns the user\'s work context, their usual datasets, analysis preferences and recurring workflows. The agent acts proactively, not just reactively.',
+    whyItMatters: 'Generic AI chatbots reset with every session and know nothing about the user\'s specific work. The Personal Work Agent persists context across sessions, learns individual work patterns, and proactively surfaces insights — turning a generic assistant into a true collaborator.',
+    useCases: [
+      'Analysts getting personalized, context-aware answers based on their specific datasets and past queries',
+      'Executives receiving proactive alerts and summaries tailored to their key metrics and reporting needs',
+      'Data teams building personal workflows that automate their most repetitive analytical tasks'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork',
+    deepDive: `<strong>Internal implementation:</strong> Deployed as <code>MAIN_AGENT</code> (type: <code>agent_router</code>) in the <code>SNOWFLAKE_INTELLIGENCE.AGENTS</code> schema. Routes to specialized sub-agents tagged with source labels for full transparency in CoWork.<br><br><strong>User Memory — current PrPr scope:</strong> <em>Explicit-only</em> — the user must say "remember X" for the agent to store a fact as a key-value pair. Implicit/auto-learning from conversation history is upcoming (not yet available in PrPr).<br><br><strong>External integrations (via OAuth MCP):</strong><table><tr><th>Tool</th><th>Auth method</th></tr><tr><td>Slack</td><td>OAuth 2.0 per user</td></tr><tr><td>Jira</td><td>OAuth 2.0 per user</td></tr><tr><td>Google Docs / Drive</td><td>OAuth 2.0 per user</td></tr><tr><td>GitHub</td><td>OAuth 2.0 per user</td></tr></table><strong>Code Sandbox requirement:</strong> PDF and PowerPoint generation from CoWork requires the Secured Local Sandbox feature to be enabled on the account (used for local rendering before upload to Snowflake stage).`,
+    es: {
+      name: 'Agente de Trabajo Personal',
+      whatItIs: 'Cada usuario tiene su propio agente de trabajo personal en CoWork: un asistente persistente que aprende el contexto laboral del usuario, sus conjuntos de datos habituales, preferencias de análisis y flujos de trabajo recurrentes. El agente actúa de forma proactiva, no solo reactiva.',
+      whyItMatters: 'Los chatbots de IA genéricos se reinician con cada sesión y no saben nada del trabajo específico del usuario. El Agente de Trabajo Personal mantiene el contexto entre sesiones, aprende los patrones de trabajo individuales y muestra proactivamente insights — convirtiendo un asistente genérico en un verdadero colaborador.',
+      useCases: [
+        'Analistas que obtienen respuestas personalizadas y conscientes del contexto basadas en sus conjuntos de datos específicos y consultas pasadas',
+        'Ejecutivos que reciben alertas y resúmenes proactivos adaptados a sus métricas clave y necesidades de informes',
+        'Equipos de datos que construyen flujos de trabajo personales que automatizan sus tareas analíticas más repetitivas'
+      ]
+    }
+  },
+  {
+    id: 'user-memory-cowork', name: 'User Memory in CoWork', category: 'cowork',
+    isHot: true, status: 'PrPr', tags: ['hot','prpr','new'],
+    clouds: ['AWS','Azure'], regionNote: 'Private Preview on AWS and Azure commercial regions.',
+    whatItIs: 'CoWork maintains persistent memory for each user: analysis preferences, project context, business-specific terminology and past user corrections. The assistant improves over time instead of starting from scratch with each conversation.',
+    whyItMatters: 'Without memory, users have to re-explain their business context ("revenue means net revenue, not gross") in every session. User Memory means the agent learns domain-specific terminology, data structures, and user preferences permanently — the difference between a chatbot and a collaborator.',
+    useCases: [
+      'Business users no longer needing to re-explain their organization\'s metrics definitions in every conversation',
+      'Data teams benefiting from an assistant that remembers approved datasets, naming conventions, and data models',
+      'Personalized recommendations and proactive insights based on the user\'s historical analysis patterns'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork',
+    deepDive: null,
+    es: {
+      name: 'Memoria de Usuario en CoWork',
+      whatItIs: 'CoWork mantiene memoria persistente para cada usuario: preferencias de análisis, contexto del proyecto, terminología específica del negocio y correcciones pasadas del usuario. El asistente mejora con el tiempo en lugar de empezar de cero con cada conversación.',
+      whyItMatters: 'Sin memoria, los usuarios tienen que volver a explicar su contexto de negocio ("ingresos significa ingresos netos, no brutos") en cada sesión. La Memoria de Usuario significa que el agente aprende terminología específica del dominio, estructuras de datos y preferencias del usuario de forma permanente — la diferencia entre un chatbot y un colaborador.',
+      useCases: [
+        'Usuarios de negocio que ya no necesitan volver a explicar las definiciones de métricas de su organización en cada conversación',
+        'Equipos de datos que se benefician de un asistente que recuerda los conjuntos de datos aprobados, convenciones de nomenclatura y modelos de datos',
+        'Recomendaciones personalizadas e insights proactivos basados en los patrones de análisis históricos del usuario'
+      ]
+    }
+  },
+  {
+    id: 'personal-skills-mcp', name: 'Personal Skills & MCP Connectors', category: 'cowork',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available for commercial accounts.',
+    whatItIs: 'Users can create and manage their own personal skills in CoWork and connect external tools via MCP (Model Context Protocol). An analyst can connect their Salesforce, Jira or Google Sheets instance as a context source for their personal agent.',
+    whyItMatters: 'Previously, connecting CoWork to external systems required engineering work. Personal Skills and MCP Connectors let individual users self-service their own integrations — connecting the tools they use daily to their personal CoWork agent without IT intervention.',
+    useCases: [
+      'Sales analysts connecting their Salesforce instance to CoWork for unified CRM + Snowflake data analysis',
+      'Project managers pulling Jira context into CoWork queries for data-backed project reporting',
+      'Finance users connecting Google Sheets to their CoWork agent for seamless budgeting and analytics workflows'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork',
+    deepDive: null,
+    es: {
+      name: 'Skills Personales y Conectores MCP',
+      whatItIs: 'Los usuarios pueden crear y gestionar sus propios skills personales en CoWork y conectar herramientas externas a través de MCP (Model Context Protocol). Un analista puede conectar su instancia de Salesforce, Jira o Google Sheets como fuente de contexto para su agente personal.',
+      whyItMatters: 'Antes, conectar CoWork a sistemas externos requería trabajo de ingeniería. Los Skills Personales y Conectores MCP permiten a los usuarios individuales autogestionar sus propias integraciones — conectando las herramientas que usan diariamente a su agente personal de CoWork sin intervención de TI.',
+      useCases: [
+        'Analistas de ventas que conectan su instancia de Salesforce a CoWork para análisis unificado de CRM + datos de Snowflake',
+        'Gestores de proyectos que incorporan contexto de Jira en las consultas de CoWork para informes de proyectos respaldados por datos',
+        'Usuarios de finanzas que conectan Google Sheets a su agente de CoWork para flujos de trabajo de presupuestación y analítica sin fricciones'
+      ]
+    }
+  },
+  {
+    id: 'nextgen-cowork-artifacts', name: 'NextGen CoWork Artifacts', category: 'cowork',
+    isHot: true, status: 'GA', tags: ['hot','ga','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Core Artifacts GA globally. Live Dashboards in Public Preview.',
+    whatItIs: 'CoWork artifacts — dashboards, reports, analyses, models — now include a certification system: an artifact can be approved, versioned and certified by a data steward. Consumers know which outputs are trusted and which are experimental. Live Dashboards add multi-tile, RBAC-scoped, auto-updating views with natural language follow-up questions.',
+    whyItMatters: 'In regulated industries, AI-generated outputs without provenance or certification are not usable in production. NextGen Artifacts solve this by making AI outputs first-class governed data assets — audited, certified, versioned, and RBAC-scoped.',
+    useCases: [
+      'Data governance teams certifying AI-generated dashboards before organization-wide distribution',
+      'Finance and compliance teams publishing audited, RBAC-scoped analyses that update automatically',
+      'Business users saving and sharing live charts from CoWork conversations as governed organizational assets'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork/artifacts',
+    deepDive: null,
+    es: {
+      name: 'Artefactos NextGen de CoWork',
+      whatItIs: 'Los artefactos de CoWork — dashboards, informes, análisis, modelos — incluyen ahora un sistema de certificación: un artefacto puede ser aprobado, versionado y certificado por un data steward. Los consumidores saben qué outputs son de confianza y cuáles son experimentales. Los Live Dashboards añaden vistas multi-tile con alcance RBAC, actualización automática y preguntas de seguimiento en lenguaje natural.',
+      whyItMatters: 'En industrias reguladas, los outputs generados por IA sin procedencia ni certificación no son utilizables en producción. Los Artefactos NextGen resuelven esto haciendo que los outputs de IA sean activos de datos gobernados de primera clase — auditados, certificados, versionados y con alcance RBAC.',
+      useCases: [
+        'Equipos de gobernanza de datos que certifican dashboards generados por IA antes de su distribución a toda la organización',
+        'Equipos de finanzas y cumplimiento que publican análisis auditados con alcance RBAC que se actualizan automáticamente',
+        'Usuarios de negocio que guardan y comparten gráficos en vivo de conversaciones de CoWork como activos organizacionales gobernados'
+      ]
+    }
+  },
+  {
+    id: 'mcp-gateway', name: 'MCP Gateway (Natoma)', category: 'cowork',
+    isHot: true, status: 'PrPr', tags: ['hot','prpr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Private Preview. Broad rollout targeting July 2026.',
+    whatItIs: 'Natoma is Snowflake\'s MCP Gateway: a centralized hub that manages MCP connections between CoWork agents and external tools (Salesforce, GitHub, internal services). It provides authentication, rate limiting, auditing and access control over all agent connections.',
+    whyItMatters: 'Without a centralized gateway, every agent\'s MCP connections are ad-hoc, unaudited, and ungoverned — a CISO nightmare at scale. Natoma turns the MCP ecosystem into governed infrastructure, with enterprise controls over which agents can connect to what, with full audit trails.',
+    useCases: [
+      'Enterprise IT teams centrally governing all agent-to-tool connections with authentication and access control',
+      'Security teams auditing every external connection made by Snowflake agents through a single control plane',
+      'Platform teams managing rate limits and access policies for agent connections to critical external systems'
+    ],
+    docsUrl: null,
+    deepDive: `<strong>Architecture:</strong> Natoma acts as an API gateway / reverse proxy deployed inside the customer's Snowflake account (on SPCS). All MCP traffic from CoWork agents flows through the gateway before reaching external tools — agents never connect directly to external services.<br><br><strong>What Natoma records per message:</strong> client identity, source IP, tool call type and parameters, response status, and latency. This enables full audit trails without the agent code needing any instrumentation.<br><br><strong>Policy enforcement:</strong> Supports blocking IP exfiltration attempts (preventing agents from connecting to unauthorized endpoints) and per-agent or per-tool rate limiting.<br><br><strong>Build phases:</strong><table><tr><th>Phase</th><th>Scope</th></tr><tr><td>Phase 1 (current PrPr)</td><td>MCP server registry and catalog — enumerate, discover, and authenticate external tools</td></tr><tr><td>Phase 2 (roadmap)</td><td>Full gateway with traffic control, rate limiting, audit, and policy enforcement in-flight</td></tr></table><em>Natoma was an independent company acquired by Snowflake; the Natoma team is building this feature.</em>`,
+    es: {
+      name: 'MCP Gateway (Natoma)',
+      whatItIs: 'Natoma es el MCP Gateway de Snowflake: un hub centralizado que gestiona las conexiones MCP entre agentes de CoWork y herramientas externas (Salesforce, GitHub, servicios internos). Proporciona autenticación, límites de velocidad, auditoría y control de acceso sobre todas las conexiones de agentes.',
+      whyItMatters: 'Sin un gateway centralizado, las conexiones MCP de cada agente son ad-hoc, no auditadas y no gobernadas — una pesadilla para el CISO a escala. Natoma convierte el ecosistema MCP en infraestructura gobernada, con controles empresariales sobre qué agentes pueden conectarse a qué, con trazas de auditoría completas.',
+      useCases: [
+        'Equipos de TI empresariales que gobiernan centralmente todas las conexiones agente-herramienta con autenticación y control de acceso',
+        'Equipos de seguridad que auditan cada conexión externa realizada por los agentes de Snowflake a través de un único plano de control',
+        'Equipos de plataforma que gestionan límites de velocidad y políticas de acceso para las conexiones de agentes a sistemas externos críticos'
+      ]
+    }
+  },
+  {
+    id: 'agent-studio', name: 'Agent Studio', category: 'cowork',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available for commercial accounts.',
+    whatItIs: 'A unified "single pane of glass" panel for building, managing and governing all agents in the organization. Full visibility into which agents exist, what permissions they have, what data they access and what actions they have executed — without needing access to code.',
+    whyItMatters: 'As organizations scale agent usage across dozens or hundreds of agents, visibility and control become critical. Without Agent Studio, there\'s no central view of the agent fleet — making governance, debugging, and compliance audits extremely difficult.',
+    useCases: [
+      'CISOs and CTOs overseeing the full fleet of organizational agents from a single governance dashboard',
+      'Data engineers debugging agent behavior and permissions without needing to inspect individual agent code',
+      'Compliance teams auditing agent actions, data access, and outcomes for regulatory requirements'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents',
+    deepDive: null,
+    es: {
+      name: 'Agent Studio',
+      whatItIs: 'Un panel unificado de "panel único de vidrio" para construir, gestionar y gobernar todos los agentes de la organización. Visibilidad completa sobre qué agentes existen, qué permisos tienen, a qué datos acceden y qué acciones han ejecutado — sin necesidad de acceder al código.',
+      whyItMatters: 'A medida que las organizaciones escalan el uso de agentes a decenas o cientos, la visibilidad y el control se vuelven críticos. Sin Agent Studio, no hay una visión central de la flota de agentes — lo que dificulta enormemente la gobernanza, la depuración y las auditorías de cumplimiento.',
+      useCases: [
+        'CISOs y CTOs que supervisan toda la flota de agentes organizacionales desde un único dashboard de gobernanza',
+        'Ingenieros de datos que depuran el comportamiento y los permisos de los agentes sin necesidad de inspeccionar el código de cada agente',
+        'Equipos de cumplimiento que auditan las acciones de los agentes, el acceso a datos y los resultados para requisitos regulatorios'
+      ]
+    }
+  },
+
+  // ─── AI & MACHINE LEARNING ───
+  {
+    id: 'custom-ai-functions', name: 'Custom AI Functions', category: 'ai',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available for commercial accounts.',
+    whatItIs: 'Users can define and deploy their own AI functions on Snowflake using their own models or Cortex models. A Custom AI Function encapsulates a prompt, a model and specific business logic as a reusable SQL function callable in any query or pipeline.',
+    whyItMatters: 'Previously, building AI-powered data transformations required calling external APIs for every row, moving data outside Snowflake and losing governance. Custom AI Functions run entirely inside Snowflake — no data movement, no external dependencies, with full native governance.',
+    useCases: [
+      'Data engineers building AI-powered ETL functions that classify, extract, or transform unstructured data within pipelines',
+      'Business analysts creating reusable sentiment analysis or entity extraction functions callable in any SQL query',
+      'Organizations standardizing AI functions across teams with a single governed, reusable implementation'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability/ai-cost-management-and-governance',
+    deepDive: null,
+    es: {
+      name: 'Funciones de IA Personalizadas',
+      whatItIs: 'Los usuarios pueden definir y desplegar sus propias funciones de IA en Snowflake usando sus propios modelos o modelos de Cortex. Una Función de IA Personalizada encapsula un prompt, un modelo y lógica de negocio específica como una función SQL reutilizable invocable en cualquier consulta o pipeline.',
+      whyItMatters: 'Antes, construir transformaciones de datos potenciadas por IA requería llamar a APIs externas para cada fila, mover datos fuera de Snowflake y perder la gobernanza. Las Funciones de IA Personalizadas se ejecutan completamente dentro de Snowflake — sin movimiento de datos, sin dependencias externas, con gobernanza nativa completa.',
+      useCases: [
+        'Ingenieros de datos que construyen funciones ETL potenciadas por IA que clasifican, extraen o transforman datos no estructurados dentro de pipelines',
+        'Analistas de negocio que crean funciones reutilizables de análisis de sentimiento o extracción de entidades invocables en cualquier consulta SQL',
+        'Organizaciones que estandarizan funciones de IA entre equipos con una única implementación gobernada y reutilizable'
+      ]
+    }
+  },
+  {
+    id: 'cortex-functions-studio', name: 'Cortex Functions Studio', category: 'ai',
+    isHot: true, status: 'PrPr', tags: ['hot','prpr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Private Preview. Available across commercial regions.',
+    whatItIs: 'Visual UI integrated in Snowsight for creating, testing and optimizing AI functions (AI_CLASSIFY, AI_EXTRACT, AI_COMPLETE, AI_SENTIMENT, etc.). Enables prompt design, model selection, result evaluation on data samples and function deployment — no code required.',
+    whyItMatters: 'AI function development previously required knowing the Cortex API, writing Python or SQL code, and manually evaluating outputs. Cortex Functions Studio makes it a no-code experience — a business analyst can build and deploy a sentiment classification function over millions of records without a single line of code.',
+    useCases: [
+      'Non-technical users building AI-powered data enrichment pipelines through a visual interface',
+      'Data scientists rapidly prototyping and evaluating AI functions on real data samples before production deployment',
+      'Teams standardizing AI function evaluation criteria and model selection across the organization'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability/ai-cost-management-and-governance',
+    deepDive: null,
+    es: {
+      name: 'Cortex Functions Studio',
+      whatItIs: 'Interfaz visual integrada en Snowsight para crear, probar y optimizar funciones de IA (AI_CLASSIFY, AI_EXTRACT, AI_COMPLETE, AI_SENTIMENT, etc.). Permite el diseño de prompts, la selección de modelos, la evaluación de resultados en muestras de datos y el despliegue de funciones — sin necesidad de código.',
+      whyItMatters: 'El desarrollo de funciones de IA requería antes conocer la API de Cortex, escribir código Python o SQL y evaluar manualmente los outputs. Cortex Functions Studio lo convierte en una experiencia sin código — un analista de negocio puede construir y desplegar una función de clasificación de sentimiento sobre millones de registros sin una sola línea de código.',
+      useCases: [
+        'Usuarios no técnicos que construyen pipelines de enriquecimiento de datos potenciados por IA a través de una interfaz visual',
+        'Científicos de datos que prototipan y evalúan rápidamente funciones de IA en muestras de datos reales antes del despliegue en producción',
+        'Equipos que estandarizan los criterios de evaluación de funciones de IA y la selección de modelos en toda la organización'
+      ]
+    }
+  },
+  {
+    id: 'spacex-models', name: 'SpaceX Models / Direct Inference', category: 'ai',
+    isHot: true, status: 'PuPr', tags: ['hot','pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Public Preview. Region availability details confirmed at enablement time.',
+    whatItIs: 'Snowflake announces foundation models developed in collaboration with SpaceX, available in Cortex. These specialized models for technical data analysis and complex time series join the Cortex model catalog, available without needing your own GPU infrastructure.',
+    whyItMatters: 'Specialized technical models historically required building and hosting your own GPU infrastructure or using expensive external APIs. SpaceX Models are available directly in Cortex — no MLOps overhead, no data movement, with all of Snowflake\'s governance applied.',
+    useCases: [
+      'Manufacturing, energy, and engineering companies running complex time-series analysis on operational data',
+      'Technical organizations needing domain-specialized models without building GPU infrastructure',
+      'Teams combining SpaceX technical models with Snowflake data for advanced predictive analytics on sensor data'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-llm-rest-api',
+    deepDive: null,
+    es: {
+      name: 'Modelos SpaceX / Inferencia Directa',
+      whatItIs: 'Snowflake anuncia modelos fundacionales desarrollados en colaboración con SpaceX, disponibles en Cortex. Estos modelos especializados para análisis de datos técnicos y series temporales complejas se unen al catálogo de modelos de Cortex, disponibles sin necesitar infraestructura GPU propia.',
+      whyItMatters: 'Los modelos técnicos especializados requerían históricamente construir y alojar la propia infraestructura GPU o usar APIs externas costosas. Los Modelos SpaceX están disponibles directamente en Cortex — sin sobrecarga de MLOps, sin movimiento de datos, con toda la gobernanza de Snowflake aplicada.',
+      useCases: [
+        'Empresas de manufactura, energía e ingeniería que realizan análisis complejos de series temporales en datos operacionales',
+        'Organizaciones técnicas que necesitan modelos especializados por dominio sin construir infraestructura GPU',
+        'Equipos que combinan modelos técnicos de SpaceX con datos de Snowflake para analítica predictiva avanzada sobre datos de sensores'
+      ]
+    }
+  },
+  {
+    id: 'cortex-training', name: 'Cortex Training for LLM Customization', category: 'ai',
+    isHot: false, status: 'PrPr', tags: ['prpr','new'],
+    clouds: ['AWS','Azure'], regionNote: 'Private Preview on AWS and Azure. Design-partner phase.',
+    whatItIs: 'Fine-tuning and customization of LLMs available in Cortex directly from Snowflake, using customer data without extracting it from the secure environment. Customized models remain within the tenant with the same governance as the data.',
+    whyItMatters: 'Fine-tuning LLMs previously required extracting sensitive data from Snowflake, sending it to external training infrastructure, and then re-importing the model. Cortex Training eliminates data exfiltration: the entire fine-tuning loop stays inside the Snowflake security perimeter.',
+    useCases: [
+      'Healthcare organizations customizing models on PHI data without ever leaving the secure Snowflake environment',
+      'Financial institutions fine-tuning models on proprietary market data with full compliance and audit trails',
+      'Enterprises building domain-specific AI capabilities trained on confidential business data'
+    ],
+    docsUrl: null,
+    deepDive: null,
+    es: {
+      name: 'Cortex Training para Personalización de LLMs',
+      whatItIs: 'Fine-tuning y personalización de LLMs disponibles en Cortex directamente desde Snowflake, usando datos del cliente sin extraerlos del entorno seguro. Los modelos personalizados permanecen dentro del tenant con la misma gobernanza que los datos.',
+      whyItMatters: 'El fine-tuning de LLMs requería antes extraer datos sensibles de Snowflake, enviarlos a infraestructura de entrenamiento externa y luego reimportar el modelo. Cortex Training elimina la exfiltración de datos: todo el bucle de fine-tuning permanece dentro del perímetro de seguridad de Snowflake.',
+      useCases: [
+        'Organizaciones sanitarias que personalizan modelos con datos PHI sin salir nunca del entorno seguro de Snowflake',
+        'Instituciones financieras que hacen fine-tuning de modelos con datos de mercado propietarios con cumplimiento completo y trazas de auditoría',
+        'Empresas que construyen capacidades de IA específicas del dominio entrenadas con datos de negocio confidenciales'
+      ]
+    }
+  },
+  {
+    id: 'cortex-sense', name: 'Cortex Sense', category: 'ai',
+    isHot: true, status: 'PrPr', tags: ['hot','prpr','new'],
+    clouds: [], regionNote: 'Private Preview. Not yet broadly available for customer accounts.',
+    whatItIs: 'Cortex Sense is the pre-configured context layer that makes agents understand business data from day one. It evaluates AI response quality, detects hallucinations, automatically adjusts generation parameters and validates outputs against enterprise context. Turns a generic agent into an enterprise agent in days, not weeks.',
+    whyItMatters: 'The most common failure mode of enterprise AI agents is hallucination and lack of business context — producing confident-sounding but wrong answers. Cortex Sense adds a validation and context layer that catches errors before they reach users and accelerates enterprise-readiness of any AI deployment.',
+    useCases: [
+      'Organizations deploying AI agents to business users and needing guaranteed factual grounding against their own data',
+      'Enterprises reducing the time to production-ready agents from months to days through automated context configuration',
+      'Compliance-sensitive industries requiring AI outputs to be validated and audited against authoritative data sources'
+    ],
+    docsUrl: null,
+    deepDive: `<strong>4 data source layers indexed automatically:</strong><table><tr><th>#</th><th>Layer</th><th>Examples</th></tr><tr><td>1</td><td>Ecosystem connectors</td><td>dbt, Tableau, Power BI, Confluence, Redshift, Databricks</td></tr><tr><td>2</td><td>Structured knowledge</td><td>Semantic Views, column lineage, data quality metrics</td></tr><tr><td>3</td><td>Unstructured knowledge</td><td>Cortex Search, SharePoint, Google Drive (via MCP)</td></tr><tr><td>4</td><td>Operational logic</td><td>Business Glossary, CoCo Skills, governance policies</td></tr></table><strong>Benchmark results</strong> (Summit AI keynote, Baris Gultekin):<table><tr><th>Setup</th><th>Accuracy</th></tr><tr><td>Frontier coding agent + SQL MCP only</td><td>24.1%</td></tr><tr><td>Cortex Analyst without Cortex Sense</td><td>47.1%</td></tr><tr><td>Cortex Analyst with Cortex Sense</td><td><strong>86.3%</strong></td></tr></table><strong>Token efficiency:</strong> 20–50% fewer tokens per successful outcome vs. equivalent setup without Cortex Sense grounding — reducing both cost and latency of agent responses.`,
+    es: {
+      name: 'Cortex Sense',
+      whatItIs: 'Cortex Sense es la capa de contexto pre-configurada que hace que los agentes comprendan los datos de negocio desde el primer día. Evalúa la calidad de las respuestas de IA, detecta alucinaciones, ajusta automáticamente los parámetros de generación y valida los outputs frente al contexto empresarial. Convierte un agente genérico en un agente empresarial en días, no semanas.',
+      whyItMatters: 'El modo de fallo más común de los agentes de IA empresariales es la alucinación y la falta de contexto de negocio — produciendo respuestas que suenan convincentes pero son incorrectas. Cortex Sense añade una capa de validación y contexto que detecta errores antes de que lleguen a los usuarios y acelera la preparación para producción de cualquier despliegue de IA.',
+      useCases: [
+        'Organizaciones que despliegan agentes de IA para usuarios de negocio y necesitan fundamentación factual garantizada frente a sus propios datos',
+        'Empresas que reducen el tiempo para tener agentes listos para producción de meses a días mediante configuración automática del contexto',
+        'Industrias sensibles al cumplimiento que requieren que los outputs de IA sean validados y auditados frente a fuentes de datos autorizadas'
+      ]
+    }
+  },
+  {
+    id: 'ml-observability-ab', name: 'ML Observability — A/B Testing', category: 'ai',
+    isHot: false, status: 'GA', tags: ['ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Generally available globally.',
+    whatItIs: 'A/B testing framework for live ML models in Snowflake. Enables systematic comparison of model versions in production by routing a percentage of traffic to each model and measuring outcomes. Fully integrated with the Snowflake ML platform and Model Registry.',
+    whyItMatters: 'Without A/B testing, ML teams had to choose between risky full-cutover deployments or complex external testing infrastructure. Native A/B testing in Snowflake enables safe, data-driven model iterations directly in the platform where the models run.',
+    useCases: [
+      'ML teams testing new model versions against production models using real traffic before full cutover',
+      'Data scientists measuring business impact of model improvements with statistical confidence',
+      'Organizations reducing ML deployment risk through controlled rollouts with automatic comparison metrics'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/developer-guide/snowflake-ml/model-registry/overview',
+    deepDive: null,
+    es: {
+      name: 'Observabilidad ML — Pruebas A/B',
+      whatItIs: 'Framework de pruebas A/B para modelos ML en vivo en Snowflake. Permite la comparación sistemática de versiones de modelos en producción enrutando un porcentaje del tráfico a cada modelo y midiendo los resultados. Totalmente integrado con la plataforma ML de Snowflake y el Registro de Modelos.',
+      whyItMatters: 'Sin pruebas A/B, los equipos de ML tenían que elegir entre despliegues de corte total arriesgados o infraestructura de pruebas externa compleja. Las pruebas A/B nativas en Snowflake permiten iteraciones de modelos seguras y basadas en datos directamente en la plataforma donde se ejecutan los modelos.',
+      useCases: [
+        'Equipos de ML que prueban nuevas versiones de modelos frente a los modelos de producción usando tráfico real antes del corte completo',
+        'Científicos de datos que miden el impacto de negocio de las mejoras del modelo con confianza estadística',
+        'Organizaciones que reducen el riesgo de despliegue de ML a través de lanzamientos controlados con métricas de comparación automáticas'
+      ]
+    }
+  },
+  {
+    id: 'batch-multimodal-inference', name: 'Batch Multi-modal Inference', category: 'ai',
+    isHot: false, status: 'GA', tags: ['ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Generally available globally.',
+    whatItIs: 'Run large-scale batch inference over multi-modal data (text, images, structured data) directly in Snowflake. Process millions of records combining different data modalities through a single batch job in the ML platform.',
+    whyItMatters: 'Multi-modal AI inference at scale previously required expensive external pipelines that moved data out of Snowflake to GPU clusters. Batch Multi-modal Inference runs natively in Snowflake — processing images, text, and structured data together at scale without data egress.',
+    useCases: [
+      'Retail companies running product image classification alongside structured sales data at millions-of-records scale',
+      'Insurance companies processing claims documents (images + text + structured data) in batch for automated assessment',
+      'Media organizations categorizing and enriching large content libraries using combined visual and text AI models'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/developer-guide/snowflake-ml/snowpark-ml',
+    deepDive: null,
+    es: {
+      name: 'Inferencia Multi-modal en Lote',
+      whatItIs: 'Ejecuta inferencia en lote a gran escala sobre datos multi-modales (texto, imágenes, datos estructurados) directamente en Snowflake. Procesa millones de registros combinando diferentes modalidades de datos a través de un único trabajo batch en la plataforma ML.',
+      whyItMatters: 'La inferencia de IA multi-modal a escala requería antes costosos pipelines externos que movían datos fuera de Snowflake a clústeres GPU. La Inferencia Multi-modal en Lote se ejecuta de forma nativa en Snowflake — procesando imágenes, texto y datos estructurados juntos a escala sin egreso de datos.',
+      useCases: [
+        'Empresas de retail que ejecutan clasificación de imágenes de productos junto con datos de ventas estructurados a escala de millones de registros',
+        'Aseguradoras que procesan documentos de reclamaciones (imágenes + texto + datos estructurados) en lote para evaluación automatizada',
+        'Organizaciones de medios que categorizan y enriquecen grandes bibliotecas de contenido usando modelos de IA visual y de texto combinados'
+      ]
+    }
+  },
+  {
+    id: 'cortex-rest-api', name: 'Cortex REST API (New Models)', category: 'ai',
+    isHot: false, status: 'GA', tags: ['ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Generally available globally.',
+    whatItIs: 'The Cortex REST API provides access to leading frontier models from Anthropic, OpenAI, Meta, Mistral, and more through standard API or SDK. All inference runs within the Snowflake perimeter — data stays secure while accessing the best available foundation models.',
+    whyItMatters: 'Before the Cortex REST API, using frontier models like Claude or GPT required exporting data to external AI APIs, creating compliance and security risks. The Cortex REST API brings these models inside Snowflake\'s security perimeter.',
+    useCases: [
+      'Developers building LLM-powered applications that need frontier model access without data leaving Snowflake',
+      'Organizations using best-in-class models (Anthropic, OpenAI, Meta) with Snowflake\'s governance and audit trails',
+      'Application teams integrating AI capabilities using standard API endpoints without learning Snowflake-specific SDKs'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api',
+    deepDive: null,
+    es: {
+      name: 'Cortex REST API (Nuevos Modelos)',
+      whatItIs: 'La Cortex REST API proporciona acceso a los principales modelos frontera de Anthropic, OpenAI, Meta, Mistral y más a través de API estándar o SDK. Toda la inferencia se ejecuta dentro del perímetro de Snowflake — los datos permanecen seguros mientras se accede a los mejores modelos fundacionales disponibles.',
+      whyItMatters: 'Antes de la Cortex REST API, usar modelos frontera como Claude o GPT requería exportar datos a APIs de IA externas, creando riesgos de cumplimiento y seguridad. La Cortex REST API trae estos modelos dentro del perímetro de seguridad de Snowflake.',
+      useCases: [
+        'Desarrolladores que construyen aplicaciones potenciadas por LLM que necesitan acceso a modelos frontera sin que los datos salgan de Snowflake',
+        'Organizaciones que usan los mejores modelos (Anthropic, OpenAI, Meta) con la gobernanza y las trazas de auditoría de Snowflake',
+        'Equipos de aplicaciones que integran capacidades de IA usando endpoints de API estándar sin necesidad de aprender SDKs específicos de Snowflake'
+      ]
+    }
+  },
+
+  // ─── DATA ENGINEERING & PIPELINES ───
+  {
+    id: 'snowsight-pipeline-builder', name: 'Snowsight Pipeline Builder', category: 'data-eng',
+    isHot: true, status: 'PrPr', tags: ['hot','prpr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Private Preview. Available on commercial accounts across all clouds.',
+    whatItIs: 'A visual data pipeline builder integrated in Snowsight. Users can design, configure and deploy data pipelines through a drag-and-drop interface — connecting sources, transformations and destinations without writing code or configuring external orchestration tools.',
+    whyItMatters: 'Building and managing data pipelines previously required expertise in orchestration frameworks (Airflow, dbt, etc.), command-line tools, and Snowflake-specific syntax. The Pipeline Builder makes pipeline creation accessible to a much broader audience — reducing the dependency on specialized data engineers for routine pipeline work.',
+    useCases: [
+      'Data analysts building their own data preparation pipelines without depending on engineering resources',
+      'Teams migrating from complex ETL tools to a simpler, Snowflake-native visual pipeline approach',
+      'Rapid pipeline prototyping before formalizing into code for production use'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/tasks-intro',
+    deepDive: null,
+    es: {
+      name: 'Constructor de Pipelines en Snowsight',
+      whatItIs: 'Un constructor visual de pipelines de datos integrado en Snowsight. Los usuarios pueden diseñar, configurar y desplegar pipelines de datos a través de una interfaz de arrastrar y soltar — conectando fuentes, transformaciones y destinos sin escribir código ni configurar herramientas externas de orquestación.',
+      whyItMatters: 'Construir y gestionar pipelines de datos requería antes experiencia en frameworks de orquestación (Airflow, dbt, etc.), herramientas de línea de comandos y sintaxis específica de Snowflake. El Constructor de Pipelines hace que la creación de pipelines sea accesible para un público mucho más amplio — reduciendo la dependencia de ingenieros de datos especializados para trabajos rutinarios de pipeline.',
+      useCases: [
+        'Analistas de datos que construyen sus propios pipelines de preparación de datos sin depender de recursos de ingeniería',
+        'Equipos que migran de herramientas ETL complejas a un enfoque de pipeline visual más simple y nativo de Snowflake',
+        'Prototipado rápido de pipelines antes de formalizarlos en código para uso en producción'
+      ]
+    }
+  },
+  {
+    id: 'snowflake-datastream', name: 'Snowflake Datastream (Kafka)', category: 'data-eng',
+    isHot: true, status: 'PrPr', tags: ['hot','prpr','new'],
+    clouds: ['AWS'], regionNote: 'Private Preview on AWS only. Azure and GCP availability TBD.',
+    whatItIs: 'Snowflake Datastream is a managed Kafka-compatible streaming ingestion service. It eliminates the need to deploy, manage, and scale Kafka infrastructure — providing real-time data streaming directly into Snowflake through a managed, cloud-native service with both quickstart and managed modes.',
+    whyItMatters: 'Running Kafka for real-time ingestion requires significant infrastructure expertise and operational overhead. Snowflake Datastream removes that burden — customers get managed real-time streaming into Snowflake without provisioning or managing a single Kafka cluster.',
+    useCases: [
+      'Organizations moving from self-managed Kafka to a fully managed streaming service to reduce operational cost',
+      'Teams needing real-time data ingestion into Snowflake for operational analytics and streaming pipelines',
+      'New streaming deployments where setting up Kafka would be the primary barrier to getting started'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/connectors/kafkahp/about',
+    deepDive: `<strong>Protocol compatibility:</strong> Fully Kafka-compatible at the protocol level — existing Kafka producers require <em>zero code changes</em>. The same Kafka client libraries work against Snowflake Datastream endpoints.<br><br><strong>Topics as Snowflake objects:</strong> Datastream topics are first-class Snowflake objects with full RBAC:<br><code>GRANT READ ON TOPIC &lt;topic_name&gt; TO ROLE &lt;consumer_role&gt;</code><br><br><strong>Elastic Channels performance specs:</strong><table><tr><th>Metric</th><th>Value</th></tr><tr><td>Max throughput per topic</td><td>10 GB/s</td></tr><tr><td>Concurrent connections</td><td>10,000</td></tr><tr><td>End-to-end ingestion latency</td><td>~5–10 seconds</td></tr></table><strong>Output destinations:</strong> Native Snowflake tables or Apache Iceberg tables — data becomes queryable immediately after ingestion with no separate load step.`,
+    es: {
+      name: 'Snowflake Datastream (Kafka)',
+      whatItIs: 'Snowflake Datastream es un servicio de ingesta de streaming compatible con Kafka completamente gestionado. Elimina la necesidad de desplegar, gestionar y escalar infraestructura Kafka — proporcionando streaming de datos en tiempo real directamente a Snowflake a través de un servicio gestionado y nativo en la nube con modos quickstart y gestionado.',
+      whyItMatters: 'Ejecutar Kafka para ingesta en tiempo real requiere una experiencia significativa en infraestructura y una sobrecarga operacional considerable. Snowflake Datastream elimina esa carga — los clientes obtienen streaming gestionado en tiempo real hacia Snowflake sin aprovisionar ni gestionar ningún clúster Kafka.',
+      useCases: [
+        'Organizaciones que migran de Kafka autogestionado a un servicio de streaming completamente gestionado para reducir el coste operacional',
+        'Equipos que necesitan ingesta de datos en tiempo real en Snowflake para analítica operacional y pipelines de streaming',
+        'Nuevos despliegues de streaming donde configurar Kafka sería la principal barrera para comenzar'
+      ]
+    }
+  },
+  {
+    id: 'openflow-connectors', name: 'New Openflow Connectors', category: 'data-eng',
+    isHot: false, status: 'GA', tags: ['ga','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available globally. GCP Openflow support added at Summit.',
+    whatItIs: 'New managed connectors for Openflow (Snowflake\'s NiFi-based integration platform): Veeva, MongoDB, MariaDB, Shopify, BigQuery, and others. Also includes Openflow on GCP support. Enables no-code data integration from more sources into Snowflake.',
+    whyItMatters: 'Each new connector eliminates a custom integration project. Organizations can now connect critical data sources — life sciences (Veeva), operational databases (MongoDB, MariaDB), e-commerce (Shopify), and multi-cloud (BigQuery) — to Snowflake without building and maintaining custom pipelines.',
+    useCases: [
+      'Life sciences companies ingesting clinical trial and CRM data from Veeva into Snowflake for unified analytics',
+      'E-commerce companies streaming real-time transaction data from Shopify for inventory and revenue analytics',
+      'Organizations consolidating BigQuery data into Snowflake as part of a multi-cloud data strategy'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/data-integration/openflow/connectors/about-openflow-connectors',
+    deepDive: null,
+    es: {
+      name: 'Nuevos Conectores Openflow',
+      whatItIs: 'Nuevos conectores gestionados para Openflow (la plataforma de integración basada en NiFi de Snowflake): Veeva, MongoDB, MariaDB, Shopify, BigQuery y otros. También incluye soporte de Openflow en GCP. Permite la integración de datos sin código desde más fuentes hacia Snowflake.',
+      whyItMatters: 'Cada nuevo conector elimina un proyecto de integración personalizado. Las organizaciones pueden ahora conectar fuentes de datos críticas — ciencias de la vida (Veeva), bases de datos operacionales (MongoDB, MariaDB), e-commerce (Shopify) y multi-cloud (BigQuery) — a Snowflake sin construir ni mantener pipelines personalizados.',
+      useCases: [
+        'Empresas de ciencias de la vida que ingieren datos de ensayos clínicos y CRM de Veeva en Snowflake para analítica unificada',
+        'Empresas de e-commerce que transmiten datos de transacciones en tiempo real desde Shopify para analítica de inventario e ingresos',
+        'Organizaciones que consolidan datos de BigQuery en Snowflake como parte de una estrategia de datos multi-cloud'
+      ]
+    }
+  },
+  {
+    id: 'data-connectivity-proxy', name: 'Data Connectivity Proxy', category: 'data-eng',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Public Preview. Available for commercial accounts.',
+    whatItIs: 'A lightweight proxy that enables secure data connectivity from on-premises sources to Snowflake without opening inbound firewall ports or setting up a VPN. The connection uses outbound-only traffic, eliminating the network architecture changes typically required.',
+    whyItMatters: 'The biggest barrier to connecting on-premises data to Snowflake is typically the security department — inbound port openings and VPNs require complex approvals. The Data Connectivity Proxy eliminates the need: it uses only outbound traffic, which security teams universally approve because it doesn\'t change the customer\'s network architecture.',
+    useCases: [
+      'Organizations with strict network security policies needing to connect on-premises databases to Snowflake without IT firewall changes',
+      'Enterprise migrations where network complexity is the primary blocker to cloud adoption',
+      'Hybrid deployments requiring secure, ongoing sync from on-premises operational systems to Snowflake for analytics'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/data-integration/openflow/about',
+    deepDive: null,
+    es: {
+      name: 'Proxy de Conectividad de Datos',
+      whatItIs: 'Un proxy ligero que permite la conectividad segura de datos desde fuentes on-premises a Snowflake sin abrir puertos de firewall entrantes ni configurar una VPN. La conexión utiliza tráfico solo saliente, eliminando los cambios de arquitectura de red típicamente requeridos.',
+      whyItMatters: 'La mayor barrera para conectar datos on-premises a Snowflake es típicamente el departamento de seguridad — las aperturas de puertos entrantes y las VPN requieren aprobaciones complejas. El Proxy de Conectividad de Datos elimina esa necesidad: usa solo tráfico saliente, que los equipos de seguridad aprueban universalmente porque no cambia la arquitectura de red del cliente.',
+      useCases: [
+        'Organizaciones con políticas estrictas de seguridad de red que necesitan conectar bases de datos on-premises a Snowflake sin cambios en el firewall de TI',
+        'Migraciones empresariales donde la complejidad de red es el principal obstáculo para la adopción de la nube',
+        'Despliegues híbridos que requieren sincronización segura y continua desde sistemas operacionales on-premises a Snowflake para analítica'
+      ]
+    }
+  },
+  {
+    id: 'error-tables', name: 'Error Tables (Error Logging)', category: 'data-eng',
+    isHot: false, status: 'GA', tags: ['ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Generally available globally.',
+    whatItIs: 'Native error logging tables that capture DML errors (string truncation, NOT NULL violations, type mismatches) during data loading and transformation. Error tables automatically log failed rows with full context, enabling targeted remediation without failing entire load jobs.',
+    whyItMatters: 'Previously, a single bad row could fail an entire data load — requiring manual inspection of large files to find the offending records. Error Tables capture failures gracefully, let the good data through, and provide structured error logs for targeted remediation.',
+    useCases: [
+      'Data engineering teams building resilient pipelines that capture and queue bad records for remediation without blocking good data',
+      'Data quality monitoring: tracking error rates over time to detect upstream data quality degradation',
+      'Regulatory environments requiring complete audit trails of all data ingestion errors and resolutions'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/data-load-dml-error-logging',
+    deepDive: null,
+    es: {
+      name: 'Tablas de Errores (Error Logging)',
+      whatItIs: 'Tablas de registro de errores nativas que capturan errores DML (truncamiento de cadenas, violaciones NOT NULL, incompatibilidades de tipos) durante la carga y transformación de datos. Las tablas de errores registran automáticamente las filas fallidas con contexto completo, permitiendo la corrección específica sin fallar trabajos de carga completos.',
+      whyItMatters: 'Antes, una sola fila incorrecta podía fallar toda una carga de datos — requiriendo inspección manual de archivos grandes para encontrar los registros problemáticos. Las Tablas de Errores capturan los fallos de forma elegante, dejan pasar los datos correctos y proporcionan registros de errores estructurados para corrección específica.',
+      useCases: [
+        'Equipos de ingeniería de datos que construyen pipelines resilientes que capturan y ponen en cola registros incorrectos para corrección sin bloquear los datos correctos',
+        'Monitorización de calidad de datos: seguimiento de tasas de error a lo largo del tiempo para detectar degradación de calidad en origen',
+        'Entornos regulatorios que requieren trazas de auditoría completas de todos los errores de ingesta de datos y sus resoluciones'
+      ]
+    }
+  },
+  {
+    id: 'kafka-connector-4', name: 'Kafka Connector 4.0', category: 'data-eng',
+    isHot: false, status: 'GA', tags: ['ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Generally available globally.',
+    whatItIs: 'The Kafka Connector 4.0 delivers major improvements: throughput up to 10 GB/s per table, end-to-end latency of 5-10 seconds, Iceberg table ingestion support, and simplified configuration. Built on the high-performance Snowpipe Streaming architecture.',
+    whyItMatters: 'Previous Kafka connector versions had throughput limitations and complex configuration requirements. Version 4.0 dramatically increases throughput and reduces latency while adding Iceberg support — enabling near-real-time analytics at a scale that was previously only achievable with complex custom architectures.',
+    useCases: [
+      'High-volume event streaming (IoT, clickstream, financial ticks) requiring near-real-time ingest at scale',
+      'Organizations migrating from custom streaming architectures to a simpler, managed Kafka connector',
+      'Teams ingesting Kafka streams directly into Iceberg tables for lakehouse-style analytics'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/connectors/kafkahp/about',
+    deepDive: null,
+    es: {
+      name: 'Kafka Connector 4.0',
+      whatItIs: 'El Kafka Connector 4.0 ofrece mejoras importantes: rendimiento de hasta 10 GB/s por tabla, latencia extremo a extremo de 5-10 segundos, soporte de ingesta en tablas Iceberg y configuración simplificada. Construido sobre la arquitectura de alto rendimiento de Snowpipe Streaming.',
+      whyItMatters: 'Las versiones anteriores del conector Kafka tenían limitaciones de rendimiento y requisitos de configuración complejos. La versión 4.0 aumenta drásticamente el rendimiento y reduce la latencia mientras añade soporte de Iceberg — habilitando analítica casi en tiempo real a una escala que antes solo era alcanzable con arquitecturas personalizadas complejas.',
+      useCases: [
+        'Streaming de eventos de alto volumen (IoT, clickstream, ticks financieros) que requieren ingesta casi en tiempo real a escala',
+        'Organizaciones que migran de arquitecturas de streaming personalizadas a un conector Kafka más simple y gestionado',
+        'Equipos que ingieren streams de Kafka directamente en tablas Iceberg para analítica estilo lakehouse'
+      ]
+    }
+  },
+
+  // ─── APPS & RUNTIME ───
+  {
+    id: 'snowflake-app-runtime', name: 'Snowflake App Runtime (Node.js & Python)', category: 'apps',
+    isHot: true, status: 'PuPr', tags: ['hot','pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Public Preview. Available for paid Snowflake accounts across all commercial clouds.',
+    whatItIs: 'Snowflake launches a native application runtime supporting Node.js and Python web applications. Developers can build and deploy full-stack web apps directly inside Snowflake — no separate infrastructure, no Docker expertise required, with the app running right next to the data.',
+    whyItMatters: 'Building data applications previously meant choosing between complex, separate infrastructure (cloud hosting, containerization, networking) or limited BI tools. Snowflake App Runtime enables full web applications to live inside Snowflake — sharing the same compute, data, and governance without any infrastructure management.',
+    useCases: [
+      'Internal data tools and operations dashboards that need richer interactivity than Streamlit but simpler deployment than a full cloud app',
+      'Customer-facing data products built on Snowflake data without managing separate cloud infrastructure',
+      'Teams building multi-step data workflows and forms that go beyond traditional BI visualization capabilities'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/developer-guide/snowflake-app-runtime/about-snowflake-app-runtime',
+    deepDive: `<strong>4-layer deploy flow:</strong><ol><li>CoCo scaffolds a Next.js project with Snowflake-specific hooks and <code>app.yml</code> config</li><li><code>snow app deploy</code> uploads the project to a Snowflake stage</li><li>GS ephemeral SPCS Builder Service runs <code>npm ci &amp;&amp; npm run build</code> (build happens inside Snowflake)</li><li>Application Service starts: <code>node .next/standalone/server.js</code> on port 8080 via SPCS</li></ol><strong>Authentication:</strong> User identity is injected via the <code>Sf-Context-Current-User</code> header. A session token is fetched from <code>/snowflake/session/token</code> on first page load — no separate login flow required.<br><br><strong>Current PuPr scope:</strong> Node.js (Next.js) is the only supported runtime. Python web app support is on the roadmap.<br><br><strong>Key constraint:</strong> No direct outbound internet access from the application — all external calls must go through Snowflake's External Network Access framework.`,
+    es: {
+      name: 'Snowflake App Runtime (Node.js y Python)',
+      whatItIs: 'Snowflake lanza un runtime de aplicaciones nativo compatible con aplicaciones web Node.js y Python. Los desarrolladores pueden construir y desplegar aplicaciones web completas directamente dentro de Snowflake — sin infraestructura separada, sin necesidad de experiencia en Docker, con la app ejecutándose junto a los datos.',
+      whyItMatters: 'Construir aplicaciones de datos significaba antes elegir entre infraestructura separada compleja (alojamiento en la nube, contenedores, redes) o herramientas de BI limitadas. Snowflake App Runtime permite que las aplicaciones web completas vivan dentro de Snowflake — compartiendo el mismo cómputo, datos y gobernanza sin ninguna gestión de infraestructura.',
+      useCases: [
+        'Herramientas de datos internas y dashboards de operaciones que necesitan más interactividad que Streamlit pero un despliegue más sencillo que una app completa en la nube',
+        'Productos de datos orientados al cliente construidos sobre datos de Snowflake sin gestionar infraestructura de nube separada',
+        'Equipos que construyen flujos de trabajo de datos de múltiples pasos y formularios que van más allá de las capacidades de visualización de BI tradicionales'
+      ]
+    }
+  },
+  {
+    id: 'streamlit-containers', name: 'Streamlit on Containers GA', category: 'apps',
+    isHot: false, status: 'GA', tags: ['ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Generally available globally.',
+    whatItIs: 'Streamlit-in-Snowflake now runs on SPCS (Snowpark Container Services) in addition to warehouse compute. Container-based Streamlit apps can use GPU compute, install custom Python packages without restrictions, and handle higher concurrency workloads.',
+    whyItMatters: 'Standard Streamlit-in-Snowflake was limited to warehouse compute with restricted package support and concurrency. Container-based runtime removes those constraints — enabling ML-powered Streamlit apps, custom library support, and production-grade concurrency without migrating to a separate cloud.',
+    useCases: [
+      'Data science teams building Streamlit apps with GPU-accelerated ML inference for real-time predictions',
+      'Applications requiring custom Python packages (e.g., OpenCV, custom ML libraries) not available in the standard environment',
+      'High-traffic internal dashboards requiring container-level concurrency beyond what warehouse compute offers'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/developer-guide/streamlit/app-development/runtime-environments',
+    deepDive: null,
+    es: {
+      name: 'Streamlit en Contenedores — DG',
+      whatItIs: 'Streamlit-in-Snowflake ahora se ejecuta en SPCS (Snowpark Container Services) además del cómputo de warehouse. Las apps de Streamlit basadas en contenedores pueden usar cómputo GPU, instalar paquetes Python personalizados sin restricciones y gestionar cargas de trabajo de mayor concurrencia.',
+      whyItMatters: 'El Streamlit-in-Snowflake estándar estaba limitado al cómputo de warehouse con soporte de paquetes restringido y concurrencia limitada. El runtime basado en contenedores elimina esas restricciones — habilitando apps de Streamlit potenciadas por ML, soporte de bibliotecas personalizadas y concurrencia de nivel de producción sin migrar a una nube separada.',
+      useCases: [
+        'Equipos de ciencia de datos que construyen apps de Streamlit con inferencia ML acelerada por GPU para predicciones en tiempo real',
+        'Aplicaciones que requieren paquetes Python personalizados (p. ej., OpenCV, bibliotecas ML personalizadas) no disponibles en el entorno estándar',
+        'Dashboards internos de alto tráfico que requieren concurrencia a nivel de contenedor más allá de lo que ofrece el cómputo de warehouse'
+      ]
+    }
+  },
+
+  // ─── SHARING & COLLABORATION ───
+  {
+    id: 'sharing-data-to-agents', name: 'Sharing Data to Agents', category: 'sharing',
+    isHot: true, status: 'GA', tags: ['hot','ga','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Generally available globally. Agentic data sharing available across all commercial regions.',
+    whatItIs: 'Data shared through Snowflake listings can now be queried by AI agents — enabling providers to make their data AI-ready. Consumers can add shared datasets as context sources for their Cortex Agents and CoWork instances.',
+    whyItMatters: 'The shift from data as a file/table to data as an agent-queryable context source changes the value model of data sharing entirely. Providers can now deliver AI-powered data products — not just raw tables — through the same sharing infrastructure.',
+    useCases: [
+      'Data providers making their marketplace listings queryable by consumer AI agents and CoWork instances',
+      'Organizations building multi-source AI agents that combine internally governed data with external shared datasets',
+      'Marketplace providers offering AI-ready data products that consumers can directly plug into their AI workflows'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/guides-overview-sharing',
+    deepDive: null,
+    es: {
+      name: 'Compartición de Datos con Agentes',
+      whatItIs: 'Los datos compartidos a través de los listings de Snowflake ahora pueden ser consultados por agentes de IA — permitiendo a los proveedores hacer sus datos aptos para IA. Los consumidores pueden añadir conjuntos de datos compartidos como fuentes de contexto para sus Cortex Agents e instancias de CoWork.',
+      whyItMatters: 'El cambio de datos como archivo/tabla a datos como fuente de contexto consultable por agentes cambia completamente el modelo de valor del intercambio de datos. Los proveedores pueden ahora entregar productos de datos potenciados por IA — no solo tablas sin procesar — a través de la misma infraestructura de compartición.',
+      useCases: [
+        'Proveedores de datos que hacen sus listings del marketplace consultables por agentes de IA de consumidores e instancias de CoWork',
+        'Organizaciones que construyen agentes de IA de múltiples fuentes que combinan datos gobernados internamente con conjuntos de datos compartidos externos',
+        'Proveedores del marketplace que ofrecen productos de datos listos para IA que los consumidores pueden conectar directamente a sus flujos de trabajo de IA'
+      ]
+    }
+  },
+  {
+    id: 'zero-copy-sharing', name: 'Zero-Copy Sharing GA', category: 'sharing',
+    isHot: true, status: 'GA', tags: ['hot','ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Generally available across all commercial Snowflake regions.',
+    whatItIs: 'Zero-Copy Sharing is generally available: share live data between Snowflake accounts without copying or moving data. Consumers query data directly from the provider\'s storage — always seeing current data, with no duplication cost or sync delays.',
+    whyItMatters: 'Traditional data sharing required copying data to each consumer, creating storage costs, sync delays, and data freshness issues. Zero-Copy Sharing eliminates all three: data is shared at the storage layer — no copies, always live, no additional storage cost.',
+    useCases: [
+      'Organizations sharing operational data with partners or subsidiaries without the cost and complexity of data replication',
+      'Data providers publishing real-time data products to multiple consumers with zero duplication cost',
+      'Internal data mesh architectures where domain teams share authoritative datasets across business units'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/guides-overview-sharing',
+    deepDive: null,
+    es: {
+      name: 'Compartición Zero-Copy — DG',
+      whatItIs: 'La Compartición Zero-Copy alcanza la disponibilidad general: comparte datos en vivo entre cuentas de Snowflake sin copiar ni mover datos. Los consumidores consultan los datos directamente desde el almacenamiento del proveedor — siempre viendo datos actuales, sin coste de duplicación ni retrasos de sincronización.',
+      whyItMatters: 'El intercambio de datos tradicional requería copiar datos a cada consumidor, creando costes de almacenamiento, retrasos de sincronización y problemas de frescura de datos. La Compartición Zero-Copy elimina los tres: los datos se comparten en la capa de almacenamiento — sin copias, siempre en vivo, sin coste adicional de almacenamiento.',
+      useCases: [
+        'Organizaciones que comparten datos operacionales con socios o subsidiarias sin el coste y la complejidad de la replicación de datos',
+        'Proveedores de datos que publican productos de datos en tiempo real a múltiples consumidores con coste de duplicación cero',
+        'Arquitecturas de malla de datos internos donde los equipos de dominio comparten conjuntos de datos autorizados entre unidades de negocio'
+      ]
+    }
+  },
+  {
+    id: 'multi-party-collaboration', name: 'Multi-Party Collaboration', category: 'sharing',
+    isHot: true, status: 'GA', tags: ['hot','ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Generally available. Clean rooms framework available across commercial regions.',
+    whatItIs: 'Multi-Party Collaboration enables secure, governed collaboration between multiple Snowflake accounts — sharing data, running joint analyses, and computing results without any party exposing their raw data to others. Built on Snowflake\'s Data Clean Rooms framework.',
+    whyItMatters: 'Multi-party data collaboration (e.g., joint marketing analytics, financial data reconciliation) previously required either risky full data sharing or expensive, complex clean room infrastructure. Snowflake\'s native clean rooms make multi-party collaboration a governed, first-class platform capability.',
+    useCases: [
+      'Media companies and advertisers measuring campaign effectiveness by matching audiences without sharing raw customer data',
+      'Financial services firms reconciling transaction data across institutions for fraud detection without revealing proprietary data',
+      'Healthcare networks running joint population health studies with strict data isolation requirements'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/cleanrooms/introduction',
+    deepDive: null,
+    es: {
+      name: 'Colaboración Multi-Parte',
+      whatItIs: 'La Colaboración Multi-Parte permite la colaboración segura y gobernada entre múltiples cuentas de Snowflake — compartiendo datos, ejecutando análisis conjuntos y calculando resultados sin que ninguna parte exponga sus datos en bruto a otras. Construido sobre el framework de Data Clean Rooms de Snowflake.',
+      whyItMatters: 'La colaboración de datos entre múltiples partes (p. ej., analítica de marketing conjunta, reconciliación de datos financieros) requería antes compartir datos completos con riesgo o infraestructura de clean room cara y compleja. Los clean rooms nativos de Snowflake convierten la colaboración multi-parte en una capacidad gobernada de primera clase de la plataforma.',
+      useCases: [
+        'Empresas de medios y anunciantes que miden la efectividad de las campañas haciendo coincidir audiencias sin compartir datos brutos de clientes',
+        'Firmas de servicios financieros que reconcilian datos de transacciones entre instituciones para la detección de fraude sin revelar datos propietarios',
+        'Redes sanitarias que realizan estudios conjuntos de salud poblacional con requisitos estrictos de aislamiento de datos'
+      ]
+    }
+  },
+  {
+    id: 'open-sharing-iceberg', name: 'Open Sharing (Iceberg)', category: 'sharing',
+    isHot: true, status: 'GA', tags: ['hot','ga','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'GA globally. Currently supports Snowflake-managed Iceberg tables (catalog=snowflake).',
+    whatItIs: 'Share Apache Iceberg tables directly with consumers across any query engine — Spark, Trino, DuckDB — without requiring them to have a Snowflake account. Open Sharing leverages the open Iceberg format so data can be consumed by any Iceberg-compatible tool.',
+    whyItMatters: 'Before Open Sharing, providers could only share data with Snowflake accounts. Open Sharing breaks the platform boundary: data shared as Iceberg can be consumed by Spark, Trino, DuckDB or any open-source tool — dramatically expanding the consumer ecosystem without data duplication.',
+    useCases: [
+      'Data providers sharing datasets with consumers who use non-Snowflake tools (Spark, Trino, Databricks)',
+      'Open data initiatives publishing public datasets in Iceberg format consumable by any analytics tool',
+      'Hybrid cloud architectures where Snowflake-managed Iceberg data needs to be queried by open-source engines'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/tables-iceberg',
+    deepDive: null,
+    es: {
+      name: 'Compartición Abierta (Iceberg)',
+      whatItIs: 'Comparte tablas Apache Iceberg directamente con consumidores en cualquier motor de consulta — Spark, Trino, DuckDB — sin requerir que tengan una cuenta de Snowflake. La Compartición Abierta aprovecha el formato abierto Iceberg para que los datos puedan ser consumidos por cualquier herramienta compatible con Iceberg.',
+      whyItMatters: 'Antes de la Compartición Abierta, los proveedores solo podían compartir datos con cuentas de Snowflake. La Compartición Abierta rompe la barrera de plataforma: los datos compartidos como Iceberg pueden ser consumidos por Spark, Trino, DuckDB o cualquier herramienta de código abierto — ampliando drásticamente el ecosistema de consumidores sin duplicación de datos.',
+      useCases: [
+        'Proveedores de datos que comparten conjuntos de datos con consumidores que usan herramientas no Snowflake (Spark, Trino, Databricks)',
+        'Iniciativas de datos abiertos que publican conjuntos de datos públicos en formato Iceberg consumibles por cualquier herramienta analítica',
+        'Arquitecturas de nube híbrida donde los datos Iceberg gestionados por Snowflake necesitan ser consultados por motores de código abierto'
+      ]
+    }
+  },
+  {
+    id: 'resharing', name: 'Resharing', category: 'sharing',
+    isHot: true, status: 'GA', tags: ['hot','ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'GA. Same-region resharing is zero-copy. Cross-region resharing uses materialization.',
+    whatItIs: 'Consumers who receive a data share can now re-share that data with their own downstream consumers. This enables multi-hop data supply chains — a provider shares with a distributor, who reshares with end consumers — all within Snowflake\'s governed sharing framework.',
+    whyItMatters: 'Without Resharing, every consumer who needed to pass data downstream had to create a copy and manage it independently. Resharing enables data supply chain models natively in Snowflake — distributors can add value and pass data along without data duplication or governance gaps.',
+    useCases: [
+      'Data distributors and aggregators who receive data from multiple providers and reshare curated datasets to end consumers',
+      'Enterprise subsidiaries resharing corporate data products to regional teams or partner organizations',
+      'SaaS platforms receiving Snowflake data from their customers and resharing aggregated benchmarks back'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/guides-overview-sharing',
+    deepDive: null,
+    es: {
+      name: 'Re-compartición',
+      whatItIs: 'Los consumidores que reciben un share de datos ahora pueden re-compartir esos datos con sus propios consumidores downstream. Esto permite cadenas de suministro de datos de múltiples saltos — un proveedor comparte con un distribuidor, que re-comparte con los consumidores finales — todo dentro del framework de compartición gobernado de Snowflake.',
+      whyItMatters: 'Sin la Re-compartición, cada consumidor que necesitaba pasar datos downstream tenía que crear una copia y gestionarla de forma independiente. La Re-compartición habilita modelos de cadena de suministro de datos de forma nativa en Snowflake — los distribuidores pueden añadir valor y pasar datos sin duplicación de datos ni brechas de gobernanza.',
+      useCases: [
+        'Distribuidores y agregadores de datos que reciben datos de múltiples proveedores y re-comparten conjuntos de datos curados a consumidores finales',
+        'Subsidiarias empresariales que re-comparten productos de datos corporativos a equipos regionales u organizaciones socias',
+        'Plataformas SaaS que reciben datos de Snowflake de sus clientes y re-comparten benchmarks agregados de vuelta'
+      ]
+    }
+  },
+  {
+    id: 'heterogeneous-data-access', name: 'Heterogeneous Data Access', category: 'sharing',
+    isHot: true, status: 'GA', tags: ['hot','ga','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Core capabilities GA. Full cross-platform query federation in preview for some connectors.',
+    whatItIs: 'Query and analyze data across heterogeneous sources — Snowflake tables, Iceberg, external databases, object storage, and data shares — through a unified SQL interface. Eliminates the need to first consolidate data before analyzing it.',
+    whyItMatters: 'Organizations have data across many systems but consolidating everything into one place before analyzing it creates latency, cost, and complexity. Heterogeneous Data Access lets teams query across their full data landscape from Snowflake without pre-consolidation.',
+    useCases: [
+      'Analytics teams joining Snowflake tables with external database data or Iceberg files in a single query',
+      'Data mesh architectures where domain data lives in different systems but needs to be analyzed together',
+      'Cost optimization: query data in external storage directly instead of loading it into Snowflake for one-time analyses'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/tables-iceberg',
+    deepDive: null,
+    es: {
+      name: 'Acceso a Datos Heterogéneos',
+      whatItIs: 'Consulta y analiza datos en fuentes heterogéneas — tablas Snowflake, Iceberg, bases de datos externas, almacenamiento de objetos y shares de datos — a través de una interfaz SQL unificada. Elimina la necesidad de consolidar primero los datos antes de analizarlos.',
+      whyItMatters: 'Las organizaciones tienen datos distribuidos en muchos sistemas pero consolidar todo en un lugar antes de analizarlo crea latencia, coste y complejidad. El Acceso a Datos Heterogéneos permite a los equipos consultar todo su panorama de datos desde Snowflake sin pre-consolidación.',
+      useCases: [
+        'Equipos de analítica que combinan tablas Snowflake con datos de bases de datos externas o archivos Iceberg en una sola consulta',
+        'Arquitecturas de malla de datos donde los datos de dominio viven en diferentes sistemas pero necesitan analizarse juntos',
+        'Optimización de costes: consultar datos en almacenamiento externo directamente en lugar de cargarlos en Snowflake para análisis puntuales'
+      ]
+    }
+  },
+  {
+    id: 'sap-workday-partnerships', name: 'SAP, Workday & Partner Integrations', category: 'sharing',
+    isHot: false, status: 'GA', tags: ['ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Partner availability varies. SAP BDC integration broadly available.',
+    whatItIs: 'Deep zero-copy integrations with SAP Business Data Cloud, Workday, Salesforce, Aveva, IBM, and ServiceNow. Data from these systems flows directly into Snowflake without copying through native connectors and zero-copy architectures.',
+    whyItMatters: 'SAP, Workday, and Salesforce data historically lived in silos — visible only through the vendor\'s own reporting tools. Native Snowflake integrations break those silos: operational data from these systems becomes part of the Snowflake data estate, queryable alongside all other enterprise data.',
+    useCases: [
+      'Unified analytics across SAP ERP, Workday HR, and Salesforce CRM data in a single Snowflake environment',
+      'Real-time operational reporting by combining ERP transactional data with Snowflake analytics data',
+      'AI-powered workflows that reason over SAP, Salesforce, and Snowflake data together through CoWork agents'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/data-integration/zero-copy/about-sap-snowflake',
+    deepDive: null,
+    es: {
+      name: 'Integraciones SAP, Workday y Socios',
+      whatItIs: 'Integraciones profundas zero-copy con SAP Business Data Cloud, Workday, Salesforce, Aveva, IBM y ServiceNow. Los datos de estos sistemas fluyen directamente a Snowflake sin copia a través de conectores nativos y arquitecturas zero-copy.',
+      whyItMatters: 'Los datos de SAP, Workday y Salesforce vivían históricamente en silos — visibles solo a través de las herramientas de informes del propio proveedor. Las integraciones nativas de Snowflake rompen esos silos: los datos operacionales de estos sistemas se convierten en parte del patrimonio de datos de Snowflake, consultables junto con todos los demás datos empresariales.',
+      useCases: [
+        'Analítica unificada a través de datos de SAP ERP, Workday RR.HH. y Salesforce CRM en un único entorno Snowflake',
+        'Informes operacionales en tiempo real combinando datos transaccionales de ERP con datos analíticos de Snowflake',
+        'Flujos de trabajo potenciados por IA que razonan sobre datos de SAP, Salesforce y Snowflake juntos a través de agentes de CoWork'
+      ]
+    }
+  },
+
+  // ─── GOVERNANCE & SECURITY ───
+  {
+    id: 'horizon-context', name: 'Horizon Context', category: 'governance',
+    isHot: true, status: 'PuPr', tags: ['hot','pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Public Preview. Part of the broader Horizon Catalog framework.',
+    whatItIs: 'Horizon Context is an AI-powered layer that adds semantic understanding to Snowflake governance. It automatically discovers relationships between data objects, enriches them with business context, and enables agents to understand what data means — not just where it lives.',
+    whyItMatters: 'Traditional data governance tells you where data is and who can access it. Horizon Context tells you what data means — automatically building a business semantic layer on top of your catalog. This is the foundation for accurate AI agents that understand your business, not just your schema.',
+    useCases: [
+      'Organizations making their Snowflake data AI-ready by automatically building semantic context for all data assets',
+      'Data governance teams ensuring AI agents only work with data they understand in its full business context',
+      'Catalog enrichment for improved discoverability: business users find data by meaning, not by table name'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/guides-overview-govern',
+    deepDive: null,
+    es: {
+      name: 'Horizon Context',
+      whatItIs: 'Horizon Context es una capa potenciada por IA que añade comprensión semántica a la gobernanza de Snowflake. Descubre automáticamente las relaciones entre objetos de datos, los enriquece con contexto de negocio y permite a los agentes comprender qué significan los datos — no solo dónde viven.',
+      whyItMatters: 'La gobernanza de datos tradicional te dice dónde están los datos y quién puede acceder a ellos. Horizon Context te dice qué significan los datos — construyendo automáticamente una capa semántica de negocio sobre tu catálogo. Esta es la base para agentes de IA precisos que entienden tu negocio, no solo tu esquema.',
+      useCases: [
+        'Organizaciones que hacen sus datos de Snowflake aptos para IA construyendo automáticamente contexto semántico para todos los activos de datos',
+        'Equipos de gobernanza de datos que garantizan que los agentes de IA solo trabajen con datos que entienden en su contexto de negocio completo',
+        'Enriquecimiento del catálogo para mejorar la descubribilidad: los usuarios de negocio encuentran datos por su significado, no por el nombre de la tabla'
+      ]
+    }
+  },
+  {
+    id: 'scan-api-fgac', name: 'Scan API Fine-Grained Access Control', category: 'governance',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Public Preview. Available for commercial accounts.',
+    whatItIs: 'Fine-grained access control for the Horizon Scan API — the interface used to scan and classify data objects. Enables organizations to control exactly which users and roles can initiate data scans, view scan results, and manage classification policies.',
+    whyItMatters: 'Without granular access control over data scanning, organizations face a dilemma: either let broad user populations scan sensitive data (a security risk) or restrict all scanning to a few admins (a governance bottleneck). Scan API FGAC resolves this tension.',
+    useCases: [
+      'Enterprises delegating data classification responsibilities to domain data stewards without giving broad admin access',
+      'Compliance teams controlling which teams can scan and view classified sensitive data across the organization',
+      'Multi-tenant environments where different business units need independent scan access with appropriate isolation'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/guides-overview-govern',
+    deepDive: null,
+    es: {
+      name: 'Control de Acceso Granular de la Scan API',
+      whatItIs: 'Control de acceso granular para la Horizon Scan API — la interfaz utilizada para escanear y clasificar objetos de datos. Permite a las organizaciones controlar exactamente qué usuarios y roles pueden iniciar escaneos de datos, ver resultados de escaneo y gestionar políticas de clasificación.',
+      whyItMatters: 'Sin un control de acceso granular sobre el escaneo de datos, las organizaciones enfrentan un dilema: dejar que una amplia población de usuarios escanee datos sensibles (un riesgo de seguridad) o restringir todo el escaneo a unos pocos administradores (un cuello de botella de gobernanza). El FGAC de la Scan API resuelve esta tensión.',
+      useCases: [
+        'Empresas que delegan las responsabilidades de clasificación de datos a data stewards de dominio sin darles acceso administrativo amplio',
+        'Equipos de cumplimiento que controlan qué equipos pueden escanear y ver datos sensibles clasificados en toda la organización',
+        'Entornos multi-tenant donde diferentes unidades de negocio necesitan acceso de escaneo independiente con el aislamiento apropiado'
+      ]
+    }
+  },
+  {
+    id: 'agentic-governance', name: 'Agentic Governance', category: 'governance',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Public Preview. Available for commercial accounts.',
+    whatItIs: 'Governance policies that apply specifically to AI agent actions — controlling which agents can access which data, what transformations they can perform, and with what level of autonomy. Extends Snowflake\'s RBAC and data governance framework to the agentic layer.',
+    whyItMatters: 'As organizations deploy more AI agents, the question of "what can an agent do?" becomes as critical as "what can a user do?" Agentic Governance brings Snowflake\'s proven governance model to the agent dimension — ensuring AI actions are as controlled and auditable as human actions.',
+    useCases: [
+      'Security teams applying least-privilege access principles to AI agents — limiting agents to only the data and actions they need',
+      'Compliance teams auditing all agent actions against data with full lineage of who triggered what agent to do what',
+      'Multi-tenant platforms ensuring agents operating on behalf of one customer cannot access another customer\'s data'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/guides-overview-govern',
+    deepDive: null,
+    es: {
+      name: 'Gobernanza Agéntica',
+      whatItIs: 'Políticas de gobernanza que se aplican específicamente a las acciones de los agentes de IA — controlando qué agentes pueden acceder a qué datos, qué transformaciones pueden realizar y con qué nivel de autonomía. Extiende el RBAC y el framework de gobernanza de datos de Snowflake a la capa agéntica.',
+      whyItMatters: 'A medida que las organizaciones despliegan más agentes de IA, la pregunta "¿qué puede hacer un agente?" se vuelve tan crítica como "¿qué puede hacer un usuario?" La Gobernanza Agéntica lleva el probado modelo de gobernanza de Snowflake a la dimensión de los agentes — asegurando que las acciones de IA sean tan controladas y auditables como las acciones humanas.',
+      useCases: [
+        'Equipos de seguridad que aplican principios de mínimo privilegio a los agentes de IA — limitando a los agentes solo a los datos y acciones que necesitan',
+        'Equipos de cumplimiento que auditan todas las acciones de los agentes contra los datos con linaje completo de quién activó qué agente para hacer qué',
+        'Plataformas multi-tenant que garantizan que los agentes que actúan en nombre de un cliente no puedan acceder a los datos de otro cliente'
+      ]
+    }
+  },
+
+  // ─── INFRASTRUCTURE & PERFORMANCE ───
+  {
+    id: 'managed-pg-lake', name: 'Managed pg_lake (Snowflake Postgres)', category: 'infra',
+    isHot: true, status: 'GA', tags: ['hot','gasoon','new'],
+    clouds: ['AWS','Azure'], regionNote: 'GA soon. Currently available on AWS and Azure. GCP not yet supported.',
+    whatItIs: 'Snowflake offers a fully managed PostgreSQL service completely integrated in the platform via the pg_lake extension. Customers can run PostgreSQL transactional workloads while their data is directly accessible from Snowflake for analytics — no replication or intermediate ETL required.',
+    whyItMatters: 'OLTP and OLAP have historically lived on separate platforms, requiring expensive ETL pipelines to move operational data to Snowflake for analysis. Managed pg_lake eliminates that architectural boundary: PostgreSQL transactional data is immediately queryable in Snowflake without any data movement.',
+    useCases: [
+      'Organizations running PostgreSQL for OLTP who want immediate analytics on their operational data in Snowflake without ETL',
+      'Teams eliminating separate data sync infrastructure between their PostgreSQL application database and Snowflake',
+      'New application builds where the operational database and analytics platform are a single, unified Snowflake deployment'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-postgres/postgres-pg_lake',
+    deepDive: `<strong>Two distinct deliverables at Summit:</strong><table><tr><th>Feature</th><th>Status</th><th>Data direction</th></tr><tr><td>PG→SF Data Mirroring (CDC)</td><td>PrPr → PuPr ~July 2026</td><td>External Postgres → Snowflake</td></tr><tr><td>pg_lake extension (Snowflake Postgres)</td><td>GA Soon (AWS &amp; Azure)</td><td>Native Postgres inside Snowflake</td></tr></table><strong>Data Mirroring mechanism:</strong> Automated CDC-based replication from an existing external PostgreSQL instance into Snowflake native or Iceberg tables. Replaces Debezium, Fivetran, or custom CDC pipelines.<br><br><strong>Bidirectional (SF→Postgres):</strong> On the roadmap, but not part of the Summit announcement scope.<br><br><strong>Architecture positioning:</strong> Both pg_lake and Data Mirroring are part of the Snowflake Platform Architecture pillars announced at Summit 2026 — alongside Iceberg, Adaptive Compute, and App Runtime.`,
+    es: {
+      name: 'pg_lake Gestionado (Snowflake Postgres)',
+      whatItIs: 'Snowflake ofrece un servicio PostgreSQL completamente gestionado e integrado en la plataforma a través de la extensión pg_lake. Los clientes pueden ejecutar cargas de trabajo transaccionales PostgreSQL mientras sus datos son directamente accesibles desde Snowflake para analítica — sin replicación ni ETL intermedio requeridos.',
+      whyItMatters: 'OLTP y OLAP han vivido históricamente en plataformas separadas, requiriendo costosos pipelines ETL para mover datos operacionales a Snowflake para análisis. pg_lake Gestionado elimina esa barrera arquitectónica: los datos transaccionales de PostgreSQL son inmediatamente consultables en Snowflake sin ningún movimiento de datos.',
+      useCases: [
+        'Organizaciones que ejecutan PostgreSQL para OLTP y quieren analítica inmediata de sus datos operacionales en Snowflake sin ETL',
+        'Equipos que eliminan la infraestructura de sincronización de datos separada entre su base de datos de aplicación PostgreSQL y Snowflake',
+        'Nuevas construcciones de aplicaciones donde la base de datos operacional y la plataforma analítica son un único despliegue de Snowflake unificado'
+      ]
+    }
+  },
+  {
+    id: 'postgres-data-mirroring', name: 'Postgres Data Mirroring', category: 'infra',
+    isHot: true, status: 'PuPr', tags: ['hot','pupr','new'],
+    clouds: ['AWS','Azure'], regionNote: 'Public Preview coming soon. AWS and Azure expected first.',
+    whatItIs: 'Mirror data from external PostgreSQL databases into Snowflake in real time. Changes in the source Postgres instance are automatically reflected in Snowflake through CDC (Change Data Capture) — keeping Snowflake in sync without manual data movement.',
+    whyItMatters: 'Organizations with existing PostgreSQL databases previously needed to build and maintain custom CDC pipelines (Debezium, Fivetran, etc.) to sync data to Snowflake. Postgres Data Mirroring provides this natively — no external tooling, no pipeline management overhead.',
+    useCases: [
+      'Organizations with existing PostgreSQL application databases wanting real-time analytics in Snowflake',
+      'Teams eliminating the complexity and cost of third-party CDC tools for PostgreSQL-to-Snowflake sync',
+      'Hybrid architectures where PostgreSQL remains the operational database but all analytics live in Snowflake'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-postgres/about',
+    deepDive: null,
+    es: {
+      name: 'Espejado de Datos Postgres',
+      whatItIs: 'Espeja datos de bases de datos PostgreSQL externas en Snowflake en tiempo real. Los cambios en la instancia Postgres de origen se reflejan automáticamente en Snowflake a través de CDC (Change Data Capture) — manteniendo Snowflake sincronizado sin movimiento manual de datos.',
+      whyItMatters: 'Las organizaciones con bases de datos PostgreSQL existentes necesitaban antes construir y mantener pipelines CDC personalizados (Debezium, Fivetran, etc.) para sincronizar datos con Snowflake. El Espejado de Datos Postgres lo proporciona de forma nativa — sin herramientas externas, sin sobrecarga de gestión de pipelines.',
+      useCases: [
+        'Organizaciones con bases de datos de aplicación PostgreSQL existentes que quieren analítica en tiempo real en Snowflake',
+        'Equipos que eliminan la complejidad y el coste de herramientas CDC de terceros para la sincronización PostgreSQL-Snowflake',
+        'Arquitecturas híbridas donde PostgreSQL sigue siendo la base de datos operacional pero toda la analítica vive en Snowflake'
+      ]
+    }
+  },
+  {
+    id: 'adaptive-compute', name: 'Adaptive Compute', category: 'infra',
+    isHot: true, status: 'GA', tags: ['hot','ga'],
+    clouds: ['AWS'], regionNote: 'GA on AWS (US West 2, US East 2, EU West 1, EU Central 1, AP Northeast 1, AP Southeast 2). Azure and other regions on roadmap.',
+    whatItIs: 'Adaptive Compute replaces Snowflake\'s fixed warehouse model with a workload-aware compute engine that automatically scales compute resources to match the actual needs of each query. No more over-provisioning "just in case" — Adaptive Warehouses right-size themselves dynamically.',
+    whyItMatters: 'Traditional Snowflake warehouses required pre-sizing decisions that were almost always wrong — either too small (queries slow down) or too large (credits wasted on idle compute). Adaptive Compute eliminates this tradeoff by dynamically matching compute to workload with no manual tuning.',
+    useCases: [
+      'Organizations reducing compute costs by eliminating over-provisioned warehouses while maintaining query performance',
+      'Mixed workload environments where query complexity varies significantly — Adaptive Compute handles the variability automatically',
+      'Teams migrating from traditional warehouses who want strong performance without the operational burden of constant tuning'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/warehouses-adaptive',
+    deepDive: `<strong>Resource pool model:</strong> Each account gets a dedicated per-account Adaptive Compute pool — resources are not shared across accounts or with standard warehouse compute.<br><br><strong>No manual sizing:</strong> Adaptive Warehouses have no XS/S/M/L size tiers — compute scales automatically. Billing is query-based (you pay for what each query actually consumes), not time-based per cluster size.<br><br><strong>Requirements:</strong> Enterprise Edition or higher. Standard Edition accounts must upgrade to access Adaptive Compute.<br><br><strong>GA regions (AWS only at launch):</strong><table><tr><th>Region name</th><th>AWS code</th></tr><tr><td>US West (Oregon)</td><td>us-west-2</td></tr><tr><td>US East (Ohio)</td><td>us-east-2</td></tr><tr><td>EU West (Ireland)</td><td>eu-west-1</td></tr><tr><td>EU Central (Frankfurt)</td><td>eu-central-1</td></tr><tr><td>AP Northeast (Tokyo)</td><td>ap-northeast-1</td></tr><tr><td>AP Southeast (Sydney)</td><td>ap-southeast-2</td></tr></table>Azure and additional regions are on the roadmap.`,
+    es: {
+      name: 'Cómputo Adaptativo',
+      whatItIs: 'El Cómputo Adaptativo reemplaza el modelo fijo de warehouse de Snowflake con un motor de cómputo consciente de la carga de trabajo que escala automáticamente los recursos de cómputo para adaptarse a las necesidades reales de cada consulta. Sin más sobreaprovisionamiento "por si acaso" — los Adaptive Warehouses se ajustan dinámicamente.',
+      whyItMatters: 'Los warehouses tradicionales de Snowflake requerían decisiones de dimensionamiento previo que casi siempre eran incorrectas — demasiado pequeños (las consultas se ralentizan) o demasiado grandes (créditos desperdiciados en cómputo inactivo). El Cómputo Adaptativo elimina este dilema al adaptar dinámicamente el cómputo a la carga de trabajo sin ajuste manual.',
+      useCases: [
+        'Organizaciones que reducen los costes de cómputo eliminando warehouses sobreaprovisionados mientras mantienen el rendimiento de las consultas',
+        'Entornos de carga de trabajo mixta donde la complejidad de las consultas varía significativamente — el Cómputo Adaptativo maneja la variabilidad automáticamente',
+        'Equipos que migran desde warehouses tradicionales y quieren un rendimiento sólido sin la carga operacional del ajuste constante'
+      ]
+    }
+  },
+  {
+    id: 'observe-cli-skills-iceberg', name: 'Observe (CLI, Skills, Iceberg)', category: 'infra',
+    isHot: true, status: 'GA', tags: ['hot','ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Available globally across commercial regions.',
+    whatItIs: 'Unified observability across Snowflake compute, CLI operations, CoCo Skills, and Iceberg table activities. Provides a single telemetry and monitoring layer that covers the full operational footprint — from warehouse queries to agent actions to Iceberg storage operations.',
+    whyItMatters: 'As Snowflake\'s surface area grows (CoCo Skills, Iceberg, Agents, CLI), observability has fragmented across multiple views. Unified observability gives operations teams a single place to monitor everything — reducing mean time to detect and resolve issues across all Snowflake surfaces.',
+    useCases: [
+      'Platform engineering teams monitoring the full Snowflake ecosystem (compute + agents + Iceberg) from a unified dashboard',
+      'SRE teams detecting anomalies across all operational surfaces with a single alerting and telemetry layer',
+      'Cost optimization by correlating compute usage with specific CoCo Skills, queries, and Iceberg operations'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/guides-overview-govern',
+    deepDive: null,
+    es: {
+      name: 'Observabilidad (CLI, Skills, Iceberg)',
+      whatItIs: 'Observabilidad unificada del cómputo de Snowflake, operaciones CLI, Skills de CoCo y actividades de tablas Iceberg. Proporciona una única capa de telemetría y monitorización que cubre todo el footprint operacional — desde consultas de warehouse hasta acciones de agentes y operaciones de almacenamiento Iceberg.',
+      whyItMatters: 'A medida que la superficie de Snowflake crece (Skills de CoCo, Iceberg, Agentes, CLI), la observabilidad se ha fragmentado en múltiples vistas. La observabilidad unificada da a los equipos de operaciones un único lugar para monitorizar todo — reduciendo el tiempo medio de detección y resolución de problemas en todas las superficies de Snowflake.',
+      useCases: [
+        'Equipos de ingeniería de plataforma que monitorean todo el ecosistema de Snowflake (cómputo + agentes + Iceberg) desde un dashboard unificado',
+        'Equipos SRE que detectan anomalías en todas las superficies operacionales con una única capa de alertas y telemetría',
+        'Optimización de costes correlacionando el uso de cómputo con Skills específicos de CoCo, consultas y operaciones Iceberg'
+      ]
+    }
+  },
+  {
+    id: 'cost-control-ai', name: 'Cost Control for AI', category: 'infra',
+    isHot: true, status: 'GA', tags: ['hot','ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Generally available globally.',
+    whatItIs: 'Granular cost management and governance for AI services: per-user budgets for CoWork, per-function spending limits for AI functions, real-time consumption dashboards, and automatic access suspension when budgets are exceeded.',
+    whyItMatters: 'Before AI cost governance, organizations had limited visibility into AI spending until the monthly bill arrived. Cost Control for AI provides real-time visibility and hard limits — preventing budget overruns before they happen and enabling accurate chargeback to business units.',
+    useCases: [
+      'IT and finance teams setting per-department AI spending limits with automatic enforcement',
+      'Organizations implementing chargeback models where AI costs are attributed to specific business units',
+      'Preventing runaway AI costs from automations or agents making unexpected high-volume API calls'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability/ai-cost-management-and-governance',
+    deepDive: null,
+    es: {
+      name: 'Control de Costes para IA',
+      whatItIs: 'Gestión y gobernanza granular de costes para servicios de IA: presupuestos por usuario para CoWork, límites de gasto por función para funciones de IA, dashboards de consumo en tiempo real y suspensión automática del acceso cuando se superan los presupuestos.',
+      whyItMatters: 'Antes de la gobernanza de costes de IA, las organizaciones tenían visibilidad limitada del gasto en IA hasta que llegaba la factura mensual. El Control de Costes para IA proporciona visibilidad en tiempo real y límites estrictos — previniendo excedentes de presupuesto antes de que ocurran y habilitando el reparto de costes preciso a unidades de negocio.',
+      useCases: [
+        'Equipos de TI y finanzas que establecen límites de gasto en IA por departamento con aplicación automática',
+        'Organizaciones que implementan modelos de reparto de costes donde los costes de IA se atribuyen a unidades de negocio específicas',
+        'Prevención de costes de IA desbocados por automatizaciones o agentes que realizan llamadas API inesperadas de alto volumen'
+      ]
+    }
+  },
+  {
+    id: 'sla-backed-rpo', name: 'SLA-Backed RPO', category: 'infra',
+    isHot: true, status: 'PrPr', tags: ['hot','prpr','new'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Private Preview. Available for specific same-CSP region pairs only. No cross-cloud support.',
+    whatItIs: 'Snowflake provides a contractual 30-minute Recovery Point Objective (RPO) guarantee for Snowflake accounts that have configured Account Replication. This is an industry-first SLA-backed RPO for a cloud data platform.',
+    whyItMatters: 'Organizations in regulated industries (financial services, healthcare) require contractually backed data recovery guarantees, not just best-effort RPO estimates. SLA-Backed RPO gives compliance and risk teams the contractual assurance they need to designate Snowflake as the authoritative data system of record.',
+    useCases: [
+      'Financial services institutions meeting regulatory requirements for data recovery time with a contractually backed 30-minute RPO',
+      'Healthcare organizations with DR requirements designating Snowflake as mission-critical infrastructure with SLA guarantees',
+      'Enterprises replacing legacy data warehouses that need equivalent enterprise SLAs before moving critical workloads'
+    ],
+    docsUrl: null,
+    deepDive: `<strong>4 technical mechanisms behind the SLA:</strong><ol><li>Incremental change capture — only deltas are replicated, not full table scans</li><li>Continuous (non-scheduled) replication — replication runs without a fixed schedule interval</li><li>Prioritized compute — RPO-enabled failover groups get guaranteed compute priority over best-effort replication</li><li>Auto-scale up to 2× throughput when approaching the RPO threshold (1800 seconds lag)</li></ol><strong>Enable RPO assurance:</strong><br><code>ALTER FAILOVER GROUP &lt;name&gt; SET RPO_ASSURANCE = TRUE;</code><br><em>Note: remove REPLICATION_SCHEDULE first — it conflicts with continuous replication mode.</em><br><br><strong>Monitor SLA compliance:</strong><br><code>SELECT * FROM SNOWFLAKE.ACCOUNT_USAGE.REPLICATION_GROUP_LAG_HISTORY WHERE LAG_SECONDS &lt;= 1800;</code><br><br><strong>Pricing:</strong> 10 credits/TB replicated (vs. 5 credits/TB for standard replication mode).<br><strong>Scope constraint:</strong> Same-CSP region pairs only. Cross-cloud RPO assurance is not currently supported.`,
+    es: {
+      name: 'RPO Respaldado por SLA',
+      whatItIs: 'Snowflake proporciona una garantía contractual de Objetivo de Punto de Recuperación (RPO) de 30 minutos para cuentas de Snowflake que han configurado la Replicación de Cuenta. Es un RPO respaldado por SLA sin precedentes en la industria para una plataforma de datos en la nube.',
+      whyItMatters: 'Las organizaciones en industrias reguladas (servicios financieros, sanidad) requieren garantías de recuperación de datos respaldadas contractualmente, no solo estimaciones de RPO de mejor esfuerzo. El RPO Respaldado por SLA da a los equipos de cumplimiento y riesgo la garantía contractual que necesitan para designar a Snowflake como el sistema de registro de datos autoritativo.',
+      useCases: [
+        'Instituciones de servicios financieros que cumplen requisitos regulatorios de tiempo de recuperación de datos con un RPO de 30 minutos respaldado contractualmente',
+        'Organizaciones sanitarias con requisitos DR que designan a Snowflake como infraestructura de misión crítica con garantías SLA',
+        'Empresas que reemplazan data warehouses heredados que necesitan SLAs empresariales equivalentes antes de mover cargas de trabajo críticas'
+      ]
+    }
+  },
+  {
+    id: 'manage-storage-iceberg', name: 'Manage Storage for Iceberg GA', category: 'infra',
+    isHot: true, status: 'GA', tags: ['hot','ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Generally available globally across all three major cloud providers.',
+    whatItIs: 'Snowflake-managed storage for Apache Iceberg tables is generally available. Snowflake stores and manages all Iceberg table files — catalog, data, and metadata — eliminating the need for customers to manage external volumes or configure cloud storage permissions.',
+    whyItMatters: 'Self-managed Iceberg storage required customers to provision S3/ADLS/GCS buckets, configure IAM policies, and manage the Iceberg catalog themselves. Snowflake-managed storage removes all of that operational overhead while keeping data in open Iceberg format for any tool to read.',
+    useCases: [
+      'Organizations wanting Iceberg\'s open format without the operational burden of managing external cloud storage',
+      'Teams migrating from proprietary data warehouse formats to open Iceberg tables managed by Snowflake',
+      'Data lake modernization projects that need interoperability with Spark/Trino while Snowflake handles storage management'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/tables-iceberg-storage',
+    deepDive: null,
+    es: {
+      name: 'Almacenamiento Gestionado para Iceberg — DG',
+      whatItIs: 'El almacenamiento gestionado por Snowflake para tablas Apache Iceberg alcanza la disponibilidad general. Snowflake almacena y gestiona todos los archivos de tablas Iceberg — catálogo, datos y metadatos — eliminando la necesidad de que los clientes gestionen volúmenes externos o configuren permisos de almacenamiento en la nube.',
+      whyItMatters: 'El almacenamiento Iceberg autogestionado requería que los clientes aprovisionaran buckets S3/ADLS/GCS, configuraran políticas IAM y gestionaran el catálogo Iceberg ellos mismos. El almacenamiento gestionado por Snowflake elimina toda esa sobrecarga operacional manteniendo los datos en formato Iceberg abierto para que cualquier herramienta pueda leerlos.',
+      useCases: [
+        'Organizaciones que quieren el formato abierto de Iceberg sin la carga operacional de gestionar almacenamiento externo en la nube',
+        'Equipos que migran de formatos propietarios de data warehouse a tablas Iceberg abiertas gestionadas por Snowflake',
+        'Proyectos de modernización de data lakes que necesitan interoperabilidad con Spark/Trino mientras Snowflake gestiona el almacenamiento'
+      ]
+    }
+  },
+  {
+    id: 'adaptive-warehouse-scaling', name: 'Auto & Manual Warehouse Scaling', category: 'infra',
+    isHot: false, status: 'GA', tags: ['ga'],
+    clouds: ['AWS','Azure','GCP'], regionNote: 'Generally available globally.',
+    whatItIs: 'Enhanced multi-cluster warehouse scaling: manual cluster management via ALTER WAREHOUSE for on-demand scaling, and improved auto-scaling algorithms for automated cluster management based on queue depth and concurrency. Also includes Fallback Warehouse configuration for high-availability compute.',
+    whyItMatters: 'Managing warehouse concurrency at scale — especially for interactive analytics workloads — was complex, requiring manual tuning of scaling policies. Enhanced scaling provides more predictable performance for high-concurrency environments and reduces the operational overhead of compute management.',
+    useCases: [
+      'High-concurrency interactive analytics environments where query queuing affects user experience',
+      'Scheduled batch workloads requiring predictable compute capacity at specific times without over-provisioning',
+      'Organizations implementing compute fallback strategies to ensure query continuity during cluster failures'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/warehouses-multicluster',
+    deepDive: null,
+    es: {
+      name: 'Escalado Automático y Manual de Warehouses',
+      whatItIs: 'Escalado mejorado de warehouses multi-clúster: gestión manual de clústeres mediante ALTER WAREHOUSE para escalado bajo demanda, y algoritmos de autoescalado mejorados para gestión automatizada de clústeres basada en la profundidad de la cola y la concurrencia. También incluye configuración de Warehouse de Respaldo para cómputo de alta disponibilidad.',
+      whyItMatters: 'Gestionar la concurrencia de warehouse a escala — especialmente para cargas de trabajo de analítica interactiva — era complejo, requiriendo ajuste manual de políticas de escalado. El escalado mejorado proporciona un rendimiento más predecible para entornos de alta concurrencia y reduce la sobrecarga operacional de la gestión de cómputo.',
+      useCases: [
+        'Entornos de analítica interactiva de alta concurrencia donde las colas de consultas afectan la experiencia del usuario',
+        'Cargas de trabajo batch programadas que requieren capacidad de cómputo predecible en momentos específicos sin sobreaprovisionamiento',
+        'Organizaciones que implementan estrategias de fallback de cómputo para garantizar la continuidad de las consultas durante fallos de clústeres'
+      ]
+    }
+  },
+  {
+    id: 'postgres-interoperable-storage', name: 'Postgres Interoperable Storage', category: 'infra',
+    isHot: false, status: 'PuPr', tags: ['pupr','new'],
+    clouds: ['AWS','Azure'], regionNote: 'Public Preview on AWS and Azure. GCP not yet supported.',
+    whatItIs: 'Shared Iceberg/open storage between Snowflake Postgres and Snowflake Analytics. Data written by Postgres applications is immediately readable as Iceberg tables from Snowflake — and vice versa — through shared storage with no intermediate sync.',
+    whyItMatters: 'OLTP and OLAP systems traditionally required separate storage with ETL bridges between them. Interoperable storage makes them the same storage — a single shared Iceberg layer readable by both PostgreSQL and Snowflake SQL engines simultaneously.',
+    useCases: [
+      'Operational analytics: Postgres applications write data that is immediately queryable for analytics in Snowflake',
+      'Eliminating ETL pipelines between application databases and the analytics warehouse',
+      'Data platform architectures where multiple query engines need to access the same data without duplication'
+    ],
+    docsUrl: 'https://docs.snowflake.com/en/user-guide/snowflake-postgres/postgres-pg_lake',
+    deepDive: null,
+    es: {
+      name: 'Almacenamiento Interoperable de Postgres',
+      whatItIs: 'Almacenamiento Iceberg/abierto compartido entre Snowflake Postgres y Snowflake Analytics. Los datos escritos por aplicaciones Postgres son inmediatamente legibles como tablas Iceberg desde Snowflake — y viceversa — a través de almacenamiento compartido sin sincronización intermedia.',
+      whyItMatters: 'Los sistemas OLTP y OLAP requerían tradicionalmente almacenamiento separado con puentes ETL entre ellos. El almacenamiento interoperable los convierte en el mismo almacenamiento — una única capa Iceberg compartida legible simultáneamente por ambos motores PostgreSQL y SQL de Snowflake.',
+      useCases: [
+        'Analítica operacional: las aplicaciones Postgres escriben datos que son inmediatamente consultables para analítica en Snowflake',
+        'Eliminación de pipelines ETL entre bases de datos de aplicaciones y el warehouse analítico',
+        'Arquitecturas de plataforma de datos donde múltiples motores de consulta necesitan acceder a los mismos datos sin duplicación'
+      ]
+    }
+  }
+];
+
+// ─────────────────────────────────────────────────
+// HELPERS
+// ─────────────────────────────────────────────────
+function getCategoryShortKey(catId) {
+  const map = {
+    coco: 'catShortCoco', cowork: 'catShortCowork', ai: 'catShortAi',
+    'data-eng': 'catShortDataEng', apps: 'catShortApps', sharing: 'catShortSharing',
+    governance: 'catShortGovernance', infra: 'catShortInfra'
+  };
+  return map[catId] || catId;
+}
+
+function getCategoryShort(catId) {
+  return t(getCategoryShortKey(catId));
+}
+
+function getCatLabel(cat) {
+  if (currentLang === 'es' && cat.es) return cat.es.title;
+  return cat.title;
+}
+
+function getCatSubtitle(cat) {
+  if (currentLang === 'es' && cat.es) return cat.es.subtitle;
+  return cat.subtitle;
+}
+
+// ─────────────────────────────────────────────────
+// BUILD STATIC UI (language-aware labels)
+// ─────────────────────────────────────────────────
+function buildStaticUI() {
+  document.getElementById('headerTitle').textContent = t('headerTitle');
+  document.getElementById('headerSub').textContent = t('headerSub');
+  document.getElementById('searchInput').placeholder = t('searchPlaceholder');
+  document.getElementById('hotToggle').textContent = t('hotOnly');
+  if (hotOnly) document.getElementById('hotToggle').classList.add('active');
+
+  const hotCount = FEATURES.filter(f => f.isHot).length;
+  document.getElementById('highlightsTitle').innerHTML =
+    t('highlightsTitle') + ' <span class="feature-count-badge">' + hotCount + ' ' + t('flagshipBadge') + '</span>';
+
+  document.getElementById('sidebarLabel').textContent = t('categoriesLabel');
+  document.getElementById('sidebarTotal').innerHTML =
+    '<strong style="color:#8fa3bd">' + FEATURES.length + '</strong> ' + t('totalLabel') + '<br>' +
+    '<span style="color:#fb923c">🔥 ' + hotCount + '</span> ' + t('flagshipBadge');
+
+  document.getElementById('emptyStateTitle').textContent = t('emptyStateTitle');
+  document.getElementById('emptyStateSub').textContent = t('emptyStateSub');
+  document.getElementById('footerText').textContent = t('footer');
+  document.documentElement.lang = currentLang;
+}
+
+function buildSidebarNav() {
+  const navEl = document.getElementById('sidebarNav');
+  const highlightsLink = `
+    <a href="#highlights" onclick="setActive(this)">
+      <span class="nav-left">${t('highlightsNavLabel')}</span>
+    </a>
+  `;
+  const catLinks = CATEGORIES.map(cat => {
+    const hotCount = FEATURES.filter(f => f.category === cat.id && f.isHot).length;
+    const hotBadge = hotCount > 0 ? `<span class="sidebar-hot-badge">🔥 ${hotCount}</span>` : '';
+    return `
+      <a href="#${cat.id}" onclick="setActive(this)">
+        <span class="nav-left">${cat.icon} ${getCatLabel(cat)}</span>
+        ${hotBadge}
+      </a>
+    `;
+  }).join('');
+  navEl.innerHTML = highlightsLink + catLinks;
+}
+
+// ─────────────────────────────────────────────────
+// BUILD PAGE
+// ─────────────────────────────────────────────────
+function buildPage() {
+  buildStaticUI();
+  buildSidebarNav();
+  buildHighlights();
+  buildCategorySections();
+  updateCount();
+}
+
+function buildHighlights() {
+  const grid = document.getElementById('highlightsGrid');
+  const hotFeatures = FEATURES.filter(f => f.isHot);
+  grid.innerHTML = hotFeatures.map(f => `
+    <div class="highlight-tile" data-feature-id="${f.id}" onclick="openModal('${f.id}')">
+      <span class="highlight-tile-name">🔥 ${tf(f, 'name')}</span>
+      <span class="highlight-tile-cat">${getCategoryShort(f.category)}</span>
+    </div>
+  `).join('');
+}
+
+function buildCategorySections() {
+  const container = document.getElementById('categorySections');
+  container.innerHTML = CATEGORIES.map(cat => {
+    const features = FEATURES.filter(f => f.category === cat.id);
+    return `
+      <section id="${cat.id}" class="category-section" data-category="${cat.id}">
+        <div class="category-header">
+          <span class="category-icon">${cat.icon}</span>
+          <div class="category-title-group">
+            <div class="category-title">${getCatLabel(cat)}</div>
+            <div class="category-subtitle">${getCatSubtitle(cat)}</div>
+          </div>
+          <span class="category-count">${features.length} ${t('featuresLabel')}</span>
+        </div>
+        <div class="features-grid">
+          ${features.map(f => buildCard(f)).join('')}
+        </div>
+      </section>
+    `;
+  }).join('');
+}
+
+function buildCard(f) {
+  const tags = buildTags(f);
+  const nameAttr = (tf(f, 'name') + ' ' + f.name).toLowerCase();
+  const whatAttr = (tf(f, 'whatItIs')).toLowerCase();
+  return `
+    <div class="feature-card ${f.isHot ? 'hot' : ''}" data-feature-id="${f.id}"
+         data-name="${nameAttr.replace(/"/g, '&quot;')}"
+         data-category="${f.category}"
+         data-hot="${f.isHot}" onclick="openModal('${f.id}')">
+      <div class="card-tags">${tags}</div>
+      <div class="card-name">${tf(f, 'name')}</div>
+      <div class="card-excerpt">${tf(f, 'whatItIs')}</div>
+      <div class="card-footer">
+        <span class="card-category">${getCategoryShort(f.category)}</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </div>
+  `;
+}
+
+function buildTags(f) {
+  let html = '';
+  if (f.isHot) html += '<span class="tag tag-hot">🔥 Hot</span>';
+  if (f.status === 'GA') html += '<span class="tag tag-ga">GA</span>';
+  else if (f.status === 'PuPr') html += '<span class="tag tag-pupr">Public Preview</span>';
+  else if (f.status === 'PrPr') html += '<span class="tag tag-prpr">Private Preview</span>';
+  else if (f.status === 'GA soon') html += '<span class="tag tag-gasoon">GA Soon</span>';
+  if (f.tags.includes('rebrand')) html += '<span class="tag tag-rebrand">Rebrand</span>';
+  return html;
+}
+
+// ─────────────────────────────────────────────────
+// SEARCH & FILTER
+// ─────────────────────────────────────────────────
+function applyFilters() {
+  const q = searchQuery.toLowerCase().trim();
+  let visibleCount = 0;
+
+  FEATURES.forEach(f => {
+    const card = document.querySelector(`[data-feature-id="${f.id}"].feature-card`);
+    const tile = document.querySelector(`[data-feature-id="${f.id}"].highlight-tile`);
+    if (!card) return;
+
+    const matchesSearch = !q ||
+      tf(f, 'name').toLowerCase().includes(q) ||
+      f.name.toLowerCase().includes(q) ||
+      tf(f, 'whatItIs').toLowerCase().includes(q) ||
+      f.category.toLowerCase().includes(q) ||
+      getCategoryShort(f.category).toLowerCase().includes(q);
+
+    const matchesHot = !hotOnly || f.isHot;
+    const show = matchesSearch && matchesHot;
+
+    card.classList.toggle('hidden', !show);
+    if (tile) tile.classList.toggle('hidden', !show);
+    if (show) visibleCount++;
+  });
+
+  CATEGORIES.forEach(cat => {
+    const section = document.getElementById(cat.id);
+    if (!section) return;
+    const visibleCards = section.querySelectorAll('.feature-card:not(.hidden)');
+    section.classList.toggle('all-hidden', visibleCards.length === 0);
+  });
+
+  const empty = document.getElementById('emptyState');
+  empty.classList.toggle('visible', visibleCount === 0);
+  updateCount(visibleCount);
+}
+
+function updateCount(count) {
+  const total = count !== undefined ? count : FEATURES.length;
+  document.getElementById('featureCount').textContent = `${total} ${t('featuresLabel')}`;
+}
+
+function toggleHot() {
+  hotOnly = !hotOnly;
+  document.getElementById('hotToggle').classList.toggle('active', hotOnly);
+  applyFilters();
+}
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  applyFilters();
+});
+
+// ─────────────────────────────────────────────────
+// MODAL
+// ─────────────────────────────────────────────────
+function openModal(featureId) {
+  const f = FEATURES.find(x => x.id === featureId);
+  if (!f) return;
+
+  const cat = CATEGORIES.find(c => c.id === f.category);
+
+  document.getElementById('modalTitle').textContent = tf(f, 'name');
+
+  const meta = document.getElementById('modalMeta');
+  meta.innerHTML = `
+    <span class="modal-category-badge">${cat ? cat.icon + ' ' + getCatLabel(cat) : ''}</span>
+    ${buildStatusBadge(f.status)}
+  `;
+
+  const avail = document.getElementById('availabilityBar');
+  if (f.clouds.length > 0 || f.regionNote) {
+    const cloudChips = f.clouds.map(c => `
+      <span class="cloud-chip cloud-${c.toLowerCase()}">
+        ${c === 'AWS' ? '☁' : c === 'Azure' ? '⬡' : '◉'} ${c}
+      </span>
+    `).join('');
+    avail.innerHTML = `
+      <span class="availability-label">${t('availabilityLabel')}</span>
+      <div class="cloud-chips">${cloudChips || '<span style="color:#64748b;font-size:12px;">' + t('cloudDetailsNA') + '</span>'}
+        ${f.regionNote ? `<span class="region-note">${f.regionNote}</span>` : ''}
+      </div>
+    `;
+    avail.style.display = 'flex';
+  } else {
+    avail.innerHTML = `
+      <span class="availability-label">${t('availabilityLabel')}</span>
+      <div class="cloud-chips">
+        <span class="region-note">${f.regionNote || t('availabilityNA')}</span>
+      </div>
+    `;
+    avail.style.display = 'flex';
+  }
+
+  const deepDiveSection = f.deepDive ? `
+    <div class="deep-dive-container">
+      <button class="deep-dive-btn" id="deepDiveBtn" onclick="toggleDeepDive()">
+        🔬 ${t('deepDiveButton')} ▾
+      </button>
+      <div class="deep-dive-content" id="deepDiveContent" style="display:none">
+        ${f.deepDive}
+        <div class="deep-dive-source">📖 ${t('deepDiveSource')}</div>
+      </div>
+    </div>
+  ` : '';
+
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <div class="modal-section">
+      <div class="modal-section-title">${t('modalWhatItIs')}</div>
+      <p>${tf(f, 'whatItIs')}</p>
+      ${deepDiveSection}
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">${t('modalWhyItMatters')}</div>
+      <p>${tf(f, 'whyItMatters')}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">${t('modalUseCases')}</div>
+      <ul class="use-cases-list">
+        ${tf(f, 'useCases').map(u => `<li>${u}</li>`).join('')}
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">${t('modalDocs')}</div>
+      ${f.docsUrl
+        ? `<a class="docs-link" href="${f.docsUrl}" target="_blank" rel="noopener">${t('modalViewDocs')}</a>`
+        : `<p class="no-docs">${t('modalNoDocs')}</p>`
+      }
+    </div>
+  `;
+
+  document.getElementById('modalBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function toggleDeepDive() {
+  const c = document.getElementById('deepDiveContent');
+  const b = document.getElementById('deepDiveBtn');
+  if (!c || !b) return;
+  const isOpen = c.style.display !== 'none';
+  c.style.display = isOpen ? 'none' : 'block';
+  b.textContent = (isOpen ? '🔬 ' + t('deepDiveButton') + ' ▾' : '🔬 ' + t('deepDiveButton') + ' ▴');
+}
+
+function buildStatusBadge(status) {
+  if (status === 'GA') return '<span class="tag tag-ga" style="font-size:11px;padding:3px 9px">GA</span>';
+  if (status === 'PuPr') return '<span class="tag tag-pupr" style="font-size:11px;padding:3px 9px">Public Preview</span>';
+  if (status === 'PrPr') return '<span class="tag tag-prpr" style="font-size:11px;padding:3px 9px">Private Preview</span>';
+  if (status === 'GA soon') return '<span class="tag tag-gasoon" style="font-size:11px;padding:3px 9px">GA Soon</span>';
+  return '';
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOnBackdrop(e) {
+  if (e.target === document.getElementById('modalBackdrop')) closeModal();
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ─────────────────────────────────────────────────
+// SIDEBAR ACTIVE STATE
+// ─────────────────────────────────────────────────
+function setActive(el) {
+  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.sidebar-nav a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+// ─────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────
+
+// Apply persisted lang to buttons before first render
+document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.id === 'lang-' + currentLang));
+
+buildPage();
+
+setTimeout(() => {
+  document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+}, 100);
+</script>
+</body>
+</html>
